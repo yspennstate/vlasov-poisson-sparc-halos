@@ -1,5 +1,7 @@
 # Sharp Enclosed-Mass Bounds, Finite-Band Plateau Transitions, and Pure-Wave Inversion for Self-Gravitating Dark-Matter Halos
 
+**Zenodo Preprint:** DOI [10.5281/zenodo.25629367](https://doi.org/10.5281/zenodo.25629367) — [Zenodo Record 25629367](https://zenodo.org/record/25629367)
+
 **Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem; work done while in research partnership with Axia / BRAG Research Partnership)
 
 ## Overview
