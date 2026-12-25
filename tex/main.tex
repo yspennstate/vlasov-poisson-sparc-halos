@@ -1,0 +1,682 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Sharp enclosed-mass bounds, finite-band plateau transitions, and pure-wave inversion for self-gravitating dark-matter halos},
+  pdfauthor={Yitzchak Shmalo}
+}
+\usepackage[capitalise,nameinlink]{cleveref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Id}{\operatorname{Id}}
+
+\title{Sharp enclosed-mass bounds, finite-band plateau transitions,\\ and pure-wave inversion for self-gravitating dark-matter halos}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\pagestyle{plain}
+
+\begin{abstract}
+We establish an unconditional enclosed-mass comparison and inverse theory for spherical stationary Vlasov--Poisson halos with bounded measurable energy phase density $0\le F_*\le F$ and isolated stationary Schr\"odinger--Poisson pure-wave ground states. Matching the filled index-$3/2$ Lane--Emden sphere to a halo's mass yields a nondecreasing central parameter, simultaneously minimizing every exterior mass, sharpening core bounds with quantitative $2/9$ filling rigidity, and leaving all infima unchanged at arbitrary outer dispersion $\sigma_\infty>0$. For finite observations, we prove bounded-support finite-band replacement, a cap-independent positive-mixture obstruction, plateau compactness, and an infinitely switching least-cap minimizer. At unrestricted cap, the index-$1/2$ polytrope gives the sharp minimal vacuum edge, inverse-distance cap divergence, and unique single-band optimality near threshold. On the plateau branch, we characterize the uniqueness transition at energy-band contact and a discontinuous jump in optimal free total mass, testing both theories directly against all $175$ SPARC galaxies and three Gaia DR3 curves.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification:} Primary 85A05; Secondary 35Q83, 35Q40, 35R30, 83F05.\\
+\textbf{Keywords:} Vlasov--Poisson equation, phase-space bounds, Lane--Emden polytropes, Schr\"odinger--Poisson soliton, Eddington inversion, SPARC rotation curves, Gaia DR3.
+
+\section{Introduction, self-gravitating halo models, and main results}\label{sec:intro}
+
+\subsection{Spherical Vlasov--Poisson and Schr\"odinger--Poisson models}\label{sec:models}
+We study static spherical equilibria in physical velocity coordinates using mass phase density. In the spherical stationary Vlasov--Poisson system, let \leavevmode\phantomsection\label{nt:vpmodel}$r:=|x|\ge 0$, gravitational constant $G>0$, and
+\begin{align}\label{eq:vp}
+f(x,v) &= F_*\bigl(\tfrac{1}{2}|v|^2+\Phi(r)\bigr),\qquad
+0\le F_*\le F<\infty,\qquad
+\rho(r)=\int_{\R^3} f\,d^3v, \\
+M'(r) &= 4\pi r^2\rho(r),\qquad
+\Phi'(r)=\frac{b(r)G M(r)}{r^2},\nonumber
+\end{align}
+with $M(0)=\Phi(0)=0$, $0<\rho_0:=\rho(0)<\infty$, and continuous spherical force multiplier $1\le b(r)\le B$ on the radial interval under consideration (the isolated self-gravitating system is $b\equiv B=1$; $b>1$ admits an additional continuous spherical mass contribution $(b-1)M$). The energy occupation $F_*$ is merely nonnegative measurable on $[0,\infty)$: no monotonicity in energy, thermal ansatz, or finite total mass is assumed. Every accessible energy occurs at the center, so a central phase cap $F$ bounds $f$ everywhere. Define the halo gravitational acceleration $g_h(r):=G M(r)/r^2$ and the natural Lane--Emden index-$3/2$ rescaling
+\begin{align}\label{eq:le32_scale}
+E_0 &:= \frac{1}{2}\left(\frac{3\rho_0}{4\pi F}\right)^{2/3},\qquad
+a := \left(\frac{E_0}{4\pi B G\rho_0}\right)^{1/2}, \\
+x &:= \frac{r}{a},\qquad
+y(x) := \left(\frac{\rho(r)}{\rho_0}\right)^{2/3},\qquad
+m(x) := \frac{M(r)}{4\pi\rho_0 a^3}.\nonumber
+\end{align}
+Let $(\theta,L)$ denote the standard \leavevmode\phantomsection\label{nt:le32}index-$3/2$ Lane--Emden reference solution on $[0,\infty)$,
+\begin{equation}\label{eq:le32_ode}
+\theta'(x) = -\frac{L(x)}{x^2},\qquad L'(x) = x^2\bigl(\theta(x)_+\bigr)^{3/2},\qquad (\theta,L)(0) = (1,0),
+\end{equation}
+with first zero $z>0$ (after which $L\equiv L(z)$ is constant) and unique half-density radius $h\in(0,z)$ defined by $\theta(h)=2^{-2/3}$. Let $R>0$ denote the half-density radius $\rho(R)=\rho_0/2$ of a general halo, and $\Sigma_0:=\rho_0 R$ its conventional core surface-density product.
+
+As a coherent-wave counterpart, consider an isolated real positive spherical stationary \leavevmode\phantomsection\label{nt:spmodel}Schr\"odinger--Poisson ground state $\psi$ (mass density $\psi^2$, particle mass $\mu>0$, specific energy $\lambda$) solving
+\begin{equation}\label{eq:sp}
+-\frac{\hbar^2}{2\mu^2}\Delta\psi + \Phi\psi = \lambda\psi,\qquad
+\Delta\Phi = 4\pi G\psi^2,\qquad
+a_w := \left(\frac{\hbar^2}{8\pi G\mu^2\rho_0}\right)^{1/4}.
+\end{equation}
+Setting $x:=r/a_w$, $u(x):=\psi(r)/\sqrt{\rho_0}$, and $U(x):=2\mu^2 a_w^2(\Phi(r)-\lambda)/\hbar^2$ gives
+\begin{equation}\label{eq:sp_ode}
+(x^2 u')' = x^2 U u,\qquad S := x^2 U',\qquad S' = x^2 u^2,\qquad u(0)=1,\quad U(0)=-\alpha,\quad u'(0)=U'(0)=0,
+\end{equation}
+with unique half-density radius $h_w>0$ solving $u(h_w)^2=1/2$.
+
+\subsection{Main theorems}\label{sec:mainthms}
+All mathematical theorems below are proved from first principles under their stated hypotheses without appealing to external equilibrium or switching results; the explicit rational threshold bounds of \cref{cor:jump} are certified by rigorous \texttt{python-flint} ARB interval enclosures in \cref{sec:plateau} and \nolinkurl{code/verify_and_plot.py}.
+
+\begin{theorem}[Mass matching, sharp core bounds, and quantitative filling rigidity]\label{thm:mass_match}
+\leavevmode\phantomsection\label{nt:cx}For every halo~\eqref{eq:vp} and every $x>0$, define $c(x)>0$ uniquely by
+\begin{equation}\label{eq:cx_def}
+m(x) = c(x)^{3/4} L\bigl(c(x)^{1/4} x\bigr).
+\end{equation}
+Then $c(0+)=1$, $c'(x)\ge 0$, and $y(x)\ge c(x)\theta(c(x)^{1/4}x)$. Consequently,
+\begin{align}\label{eq:core_bounds}
+g_h(r) &\ge 4\pi G\rho_0 a\,\frac{L(x)}{x^2},\qquad
+\rho(r) \ge \rho_0\theta(x)^{3/2}\ \ (0\le x\le h), \\
+R &\ge h a,\qquad
+F^2\Sigma_0 R^5 \ge \frac{9h^6}{16\pi^2(8\pi B G)^3}.\nonumber
+\end{align}
+All four inequalities are simultaneously sharp for the filled energy ball $F_*=F\1_{[0,E_0]}$, $b\equiv B$; equality at a positive radius $r$ (resp.\ in the core bound at $R$) forces $F_*=F\1_{[0,E_0]}$ a.e.\ on $[0,\Phi(r)]$ (resp.\ $[0,\Phi(R)]$) and $b=B$ on $(0,r)$ (resp.\ $(0,R)$). Moreover, writing $H_{\mathrm{def}}:=y'+m/x^2\ge 0$ and letting $\eta\in[0,1]$ be the local mass fraction outside the filled velocity ball of density $\rho$,
+\begin{equation}\label{eq:rigidity}
+H_{\mathrm{def}} \ge \frac{m}{x^2}\left[1-\frac{b}{B}+\frac{b}{B}\bigl(2-(1-\eta)^{1/3}-(1+\eta)^{1/3}\bigr)\right]
+\ge \frac{m}{x^2}\left[1-\frac{b}{B}+\frac{2b}{9B}\eta^2\right],
+\end{equation}
+with optimal quadratic coefficient $2/9$, controlling a weighted radial integral of $H_{\mathrm{def}}$ by the excess $(m(X)/L(X))^{4/3}-1\ge c(X)-1$.
+\end{theorem}
+
+\begin{theorem}[Pressure packing, virial identity, and outer dispersion decoupling]\label{thm:virial}
+\leavevmode\phantomsection\label{nt:pressure}For halos~\eqref{eq:vp} with finite second velocity moment $P:=\rho\sigma^2=\frac{1}{3}\int|v|^2 f\,d^3v$, one has at every occupied radius
+\begin{equation}\label{eq:virial}
+\frac{\rho}{\sigma^3} \le \frac{4\pi}{3}\,5^{3/2} F,\qquad
+3\int_0^r P(t)\,4\pi t^2\,dt = 4\pi r^3 P(r) + \int_0^r \frac{b(t)GM(t)}{t}\,dM(t),
+\end{equation}
+whence $P(0)\ge \frac{2}{5}\rho_0 E_0$ and $P(0)-P(R)\ge \pi G\Sigma_0^2/6$, with sharp packing constant. For isolated finite-mass halos, $\sigma\to 0$ at the occupied boundary. Conversely, if infinite mass is permitted at $b\equiv B=1$, then for every prescribed asymptotic dispersion $\sigma_\infty>0$, all infima in \cref{thm:mass_match} at fixed $(\rho_0,F)$ remain unchanged (though unattained in that class).
+\end{theorem}
+
+\begin{theorem}[Pure-wave shape and exact two-radius kinetic/wave inversion]\label{thm:wave_inv}
+There is a unique regular positive decaying solution of~\eqref{eq:sp_ode}; its negative logarithmic density slope $2p_{\mathrm{sp}}(x):=-2xu'(x)/u(x)$ strictly increases on $(0,\infty)$, yielding the sharp identities
+\begin{equation}\label{eq:wave_ids}
+\Sigma_0 R^3 = \frac{\hbar^2 h_w^4}{8\pi G\mu^2},\qquad
+g_h(R) = 4\pi G\Sigma_0\,\frac{S(h_w)}{h_w^3},\qquad
+-\lim_{r\to\infty}\frac{\hbar}{\mu}\frac{d}{dr}\log\psi = \frac{\sqrt{8\pi G\Sigma_0 R\,U(\infty)}}{h_w}.
+\end{equation}
+Furthermore, for any two radii $r_2=qr_1$ ($q>1$) and positive enclosed masses $M_1,M_2$ with $k:=M_2/M_1$, either model requires $1\le k<q^3$ (strictly $k>1$ for the wave). For $1<k<q^3$, \leavevmode\phantomsection\label{nt:tworad}the equations $L(qt_L)/L(t_L)=k$ and $S(qt_S)/S(t_S)=k$ define unique roots $t_L\in(0,z)$ and $t_S>0$ (take $t_L=z$ at $k=1$). The sharp necessary and sufficient phase-cap condition for the kinetic class (multiplier $\le B$) and the unique particle mass for the pure wave are
+\begin{equation}\label{eq:two_rad}
+F \ge F_{\min} := \frac{3\sqrt{4\pi L(t_L)t_L^3}}{4\pi(8\pi B G)^{3/2}\sqrt{M_1 r_1^3}},\qquad
+\mu = \hbar\sqrt{\frac{S(t_S)t_S}{2 G M_1 r_1}}.
+\end{equation}
+For finitely many closed mass boxes $0\le l_i\le M(r_i)\le u_i$ ($u_i>0$), define for each pair $i<j$ (with $q_{ij}:=r_j/r_i$):
+\begin{align}\label{eq:mu_lohi}
+\mu_{\mathrm{lo}}(l_i,u_j) &:= \begin{cases}
+0, & l_i=0\text{ or }u_j\ge q_{ij}^3 l_i, \\
++\infty, & l_i>0\text{ and }u_j\le l_i, \\
+\hbar\sqrt{\dfrac{S(t_S(u_j/l_i))\,t_S(u_j/l_i)}{2 G l_i r_i}}, & 1<u_j/l_i<q_{ij}^3,
+\end{cases} \\
+\mu_{\mathrm{hi}}(u_i,l_j) &:= \begin{cases}
++\infty, & l_j\le u_i, \\
+0, & l_j\ge q_{ij}^3 u_i, \\
+\hbar\sqrt{\dfrac{S(t_S(l_j/u_i))\,t_S(l_j/u_i)}{2 G u_i r_i}}, & 1<l_j/u_i<q_{ij}^3.
+\end{cases}\nonumber
+\end{align}
+Then pure-wave feasibility of all boxes holds if and only if $\bigcap_{i<j}[\mu_{\mathrm{lo}}(l_i,u_j),\mu_{\mathrm{hi}}(u_i,l_j)]\cap(0,\infty)\neq\emptyset$.
+\end{theorem}
+
+\begin{theorem}[Finite observations, energy truncation, grid criterion, and exterior ambiguity]\label{thm:trunc_grid}
+Fix $F>0$, continuous $1\le b\le B$, and $0<r_1<\dots<r_n=R_*$. Every attainable enclosed-mass vector $(M(r_i))_{i=1}^n$ has an exact realization at the same allowed cap $F$ with bounded energy support; any vector realized with unbounded essential energy support is interior to the attainable set in $\R^n$ (even restricting to bounded support), and admits both an exact finite-edge realization taking only values $\{0,F\}$ on finitely many energy bands and an infinite-mass realization with any prescribed asymptotic dispersion $s>0$ at the same cap $F$. Moreover, letting \leavevmode\phantomsection\label{nt:grid}$d_{H_{\mathrm{cut}},N}$ be the minimum $\ell_\infty$ distance to closed finite-upper boxes over forward-Euler grid solutions on $[0,R_*]$ with $N=2^j$ radial cells and piecewise-constant occupations on $[0,H_{\mathrm{cut}}]$ taking values in $F\{0,1/N,\dots,1\}$,
+\begin{equation}\label{eq:grid_crit}
+\text{joint feasibility at cap }F \quad\Longleftrightarrow\quad \exists\,H_{\mathrm{cut}}\in\N_{>0}\quad \lim_{j\to\infty} d_{H_{\mathrm{cut}},2^j} = 0.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Cap-independent positive-mixture obstruction]\label{thm:mixture}
+Whenever $b\equiv 1$ (or more generally $b(r)M(r)/r^3$ is nonincreasing on $[0,R_*]$), the halo density on $[0,R_*]$ is a positive mixture of $\sqrt{(T^2-r^2)_+}$ ($T>0$), so $(M(r_i)/M(R_*))_{i=1}^n$ lies in the closed convex hull of \leavevmode\phantomsection\label{nt:Jmix}
+\begin{equation}\label{eq:Jmix}
+k_i(T) := \frac{J(\min(r_i/T,1))}{J(\min(R_*/T,1))},\qquad
+J(x) := \frac{2}{\pi}\Bigl[\arcsin x - x(1-2x^2)\sqrt{1-x^2}\Bigr].
+\end{equation}
+Consequently, for any real weights $(a_i)_{i=1}^n$ with $m_{\mathrm{mix}}:=\inf_{T>0}\sum_i a_i k_i(T)$ and $\tilde a_i:=a_i-m_{\mathrm{mix}}\delta_{in}$, every halo obeys $\sum_{\tilde a_i>0}\tilde a_i u_i+\sum_{\tilde a_i<0}\tilde a_i l_i\ge 0$, independent of $F$. In particular, at radii $(1,2,3)$, the strictly concave mass triple $(100,793,812)$ passes all pairwise and shell-concavity checks yet violates the isolated halo law for every finite cap $F$.
+\end{theorem}
+
+\begin{theorem}[Finite-band vacuum-edge preservation and plateau compactness]\label{thm:edge_plat}
+Work in isolation ($b\equiv 1$) with finite essential upper occupied energy $E<\infty$ and $f=F_*$. Assume either (i) $\{f<F\}$ has positive measure in every open subinterval of $(0,E)$, or (ii) $\{f>0\}$ has positive measure in every open subinterval of $(0,E)$ and $\{f<F\}$ has positive measure in every $(E-\delta,E)$ (this covers every nonincreasing occupation except a single filled interval). Then any finite mass vector has an exact finite-band $\{0,F\}$-realization with the same endpoint $E$ and finite edge, preserving an existing vacuum edge $R_e$ exactly together with an open neighborhood of interior-plus-total masses. Consequently, for any finite sample (exact or boxes), the infimum of feasible caps is unchanged by restricting to finite-band finite-edge halos. Furthermore, on a measured vacuum plateau $M(r_i)=M(r_j)=m_*>0$ ($r_i<r_j$), letting \leavevmode\phantomsection\label{nt:platref}$(M_F,E_F,a_F,\Phi_F)$ denote the filled reference of total mass $m_*$ at cap $F$, every admissible halo obeys
+\begin{equation}\label{eq:plat_bound}
+M(r)\le M_F(r)\quad(r\ge 0),\qquad
+r_i \ge z a_F,\qquad
+E \le \Phi_F(r_i) = E_F + G m_*\left(\frac{1}{z a_F}-\frac{1}{r_i}\right),
+\end{equation}
+with rigidity to the filled sphere at $r_i=z a_F$, and whenever any cap is feasible the infimum cap is strictly positive and attained.
+\end{theorem}
+
+\begin{theorem}[Sharp outer shell and infinite switching at the least cap]\label{thm:shell_switch}
+In isolation ($b\equiv 1$), let $M(R)=M(R')=m_*>0$ ($R'>R$) and measure a third mass at $s<R$. Set \leavevmode\phantomsection\label{nt:shell}$d:=R/s-1$, $A:=\frac{32\pi^2\sqrt{2}}{3}G F\sqrt{G m_* R^3}$, and let $U_A$ solve $U_A''=-A(1+x)^{-4}(U_A)_+^{3/2}$ with $U_A(0)=0, U_A'(0)=1$. Whenever $A d^{5/2}\le 1$,
+\begin{equation}\label{eq:shell_bound}
+\frac{M(s)}{m_*} \ge U_A'(d),
+\end{equation}
+where $U_A'(d)$ decreases strictly with $A$, with equality iff the edge is $R$ and $F_*=F$ a.e.\ on $(\Phi(s),E)$. There exist such triples for which a least-cap minimizer takes only values $\{0,F\}$ yet switches infinitely often (no finite-band representative equal to it a.e.), every nonzero separating adjoint row vanishes identically on $(0,\Phi(s)]$, and the exact same triple also admits a single-band minimizer. At every plateau minimum of \cref{thm:edge_plat} (with actual edge $R_e$), there exists a nonzero regular separating adjoint row satisfying $\lim_{r\downarrow 0}r^2 z'(r)=0$ and terminal potential multiplier $d_\Phi=16\pi^2\sqrt{2}\,F Q(E)\ge 0$ (with $Q(E)=0$ if $R_e$ lies strictly below the first plateau sample).
+\end{theorem}
+
+\begin{theorem}[Index-$1/2$ minimal edge, sharp cap divergence, and binding-layer rigidity]\label{thm:edge_limit}
+\leavevmode\phantomsection\label{nt:le12}Let $(\vartheta,P)$ be the regular index-$1/2$ Lane--Emden solution ($\vartheta'=-P/x^2$, $P'=x^2\sqrt{\vartheta_+}$, $\vartheta(0)=1$, $P(0)=0$) with first zero $\zeta$, constant vacuum continuation $P\equiv P(\zeta)$, normalized profile $B(t):=P(\zeta t)/P(\zeta)$, and $c_B:=\zeta^{5/2}/\sqrt{P(\zeta)}$. For every isolated halo~\eqref{eq:vp} with finite edge $R_e$, $M(r)/B(r/R_e)$ strictly decreases on $(0,R_e)$. For any increasing pair $r_i<r_j$, $1<k=M(r_j)/M(r_i)<(r_j/r_i)^3$, let $R_0=R_{ij}>r_i$ solve $B(r_j/R_0)/B(r_i/R_0)=k$ and set $m_0:=M(r_i)/B(r_i/R_0)$. Then $R_e>R_0$ strictly (unattained sharp infimum), and the infimum cap $F_{\mathrm{edge}}(R)$ at exact edge $R$ satisfies
+\begin{equation}\label{eq:edge_asymp}
+\lim_{R\downarrow R_0} (R-R_0)\,F_{\mathrm{edge}}(R) = \frac{c_B}{32\pi^2\sqrt{2}\,G\sqrt{G m_0 R_0}}.
+\end{equation}
+Along every sequence of fits (even one-sided $M(r_i)\le M_i$, $M(r_j)\ge kM_i$) with $R\to R_0$, one has $m_*\to m_0$ and $H(t):=M(Rt)/m_*\to B(t)$ uniformly on $[0,1]$. Along every sequence attaining~\eqref{eq:edge_asymp}, with dimensionless cap parameter $A:=\frac{32\pi^2\sqrt{2}}{3}G F\sqrt{G m_* R^3}$ as in~\eqref{eq:shell_bound}, rescaled binding energy $p=(E-e)R/(Gm_*)$, and $f_0(p):=F_*(e)/F$,
+\begin{equation}\label{eq:edge_rigidity}
+f_0\!\left(\frac{2c_B}{3A}z\right)\to\1_{[0,1]}(z)\ \text{in }L^1([0,L])\ \forall L>0,\qquad
+\sup_{\tau\le t\le 1}\left|A\left(\frac{H(t)}{B(t)}-1\right)-\frac{c_B}{3}e(t)\right|\to 0\ \forall\tau\in(0,1),
+\end{equation}
+where $e(t):=tB'(t)/B(t)$ and $m_*=m_0+o(R-R_0)$.
+\end{theorem}
+
+\begin{corollary}[Three-radius shell bounds and simultaneous boxes]\label{cor:triple_edge}
+Including the origin $(r_0,l_0)=(0,0)$, for any triple $r_h<r_i<r_j$ with $l_h<u_i<l_j$, every finite-edge isolated halo obeys $R_e>r_i$ and
+\begin{equation}\label{eq:triple_W}
+W(R_e) := \frac{B(r_j/R_e)-B(r_i/R_e)}{B(r_i/R_e)-B(r_h/R_e)} > \frac{l_j-u_i}{u_i-l_h},
+\end{equation}
+where $W(R)$ increases strictly from $0$ to $(r_j^3-r_i^3)/(r_i^3-r_h^3)$ on $(r_i,\infty)$. For simultaneous boxes with positive maximum pair threshold $R_0$ and profile $m_0 B(r_s/R_0)$, if any sample lies outside its box then all edges up to $R_0+\delta$ are excluded at every cap; if every non-active sample lies strictly inside its box then $R_0$ is the simultaneous edge infimum and~\eqref{eq:edge_asymp} holds for all boxes together.
+\end{corollary}
+
+\begin{theorem}[Unique single-band optimality at small edge excess]\label{thm:small_excess}
+Under the hypotheses of \cref{thm:edge_limit}, there exists $\delta>0$ such that for every ceiling $R\in(R_0,R_0+\delta)$, the least cap over all isolated halos obeying the one-sided constraints $M(r_i)\le M_i$, $M(r_j)\ge k M_i$, and $R_e\le R$ is attained by a unique halo (up to null sets), filling a single terminal energy interval $[E-\Delta E,E]$ with all three constraints binding; the minimum cap $F_b(R)$ is continuous and strictly decreasing in $R$. At any specific positive width, writing $a=r_i/R$, $b=\min(r_j/R,1)$, $\beta=kM_i/m$, $s=R\Delta E/(Gm)$, $c_{\mathrm{bnd}}=16\pi^2\sqrt{2}\,G F_b\sqrt{G m R^3}\,s$, and $L_{\mathrm{sq}}(t)=(1-t^2)/2$, the same unique minimality holds whenever
+\begin{equation}\label{eq:suff_band}
+c_{\mathrm{bnd}}\le \frac{33}{5},\qquad s\le \frac{1}{324},\qquad \beta\ge\frac{4}{5},\qquad \beta L_{\mathrm{sq}}(a)>s,\qquad b=1\ \text{or}\ \beta L_{\mathrm{sq}}(b)>s.
+\end{equation}
+Moreover, for any competitor with cap $F\ge F_b$ and relative cap excess $\eta_{\mathrm{cap}}:=1-F_b/F$, its rescaled occupation $g(p)=F_*(\Phi(R)-Gmp/R)/F$ obeys, uniformly as $R\downarrow R_0$ for every fixed $D_0>0$,
+\begin{equation}\label{eq:sqrt2_rate}
+\int_0^{D_0}\bigl|g(sx)-\1_{[0,1]}(x)\bigr|\,dx \le \bigl(\sqrt{2}+o(1)\bigr)\sqrt{\eta_{\mathrm{cap}}},
+\end{equation}
+with optimal coefficient $\sqrt{2}$ for every $D_0>1$.
+\end{theorem}
+
+\begin{theorem}[Simultaneous interior minimization on the complete plateau branch]\label{thm:plateau_branch}
+In isolation ($b\equiv 1$), fix $0<a<R$, exact total mass $m>0$, edge ceiling $R_e\le R$, and cap $F$. Feasibility holds iff $A\ge A_0:=\sqrt{L(z)z^3}$. For every $A\ge A_0$, there is a unique terminal band $[hE,E]$ ($0\le h<1$) of height $F$, total mass $m$, edge $R$, and \leavevmode\phantomsection\label{nt:switch}switch radius $X\in[0,R)$ ($\Phi(X)=hE$), whose enclosed mass $M_b$ simultaneously minimizes every interior mass:
+\begin{equation}\label{eq:plat_min}
+M(a) \ge M_b(a)\qquad\text{for all }0<a<R.
+\end{equation}
+Equality forces edge $R$. If $a\le X$ (including contact $a=X$), the terminal band is the unique equality case a.e.; if $a>X$, equality is equivalent to edge $R$ and full occupation on $(\Phi(a),E)$, with infinitely many distinct equality cases when $A>A_0$. At fixed $(R,m,a)$, $M_b(a)$ decreases strictly and continuously with $F$ from the filled-sphere value to $m B(a/R)$.
+\end{theorem}
+
+\begin{corollary}[Unique-to-nonunique transition at contact]\label{cor:contact_trans}
+Prescribing $M(a)=\mu_{\mathrm{frac}} m$ ($0<\mu_{\mathrm{frac}}<1$), total mass $m$, and ceiling $R$, let $R_0$ solve $B(a/R_0)=\mu_{\mathrm{frac}}$ and $R_f$ solve $L(za/R_f)/L(z)=\mu_{\mathrm{frac}}$. No halo exists for $R\le R_0$. On $(R_0,R_f)$, there is a unique contact ceiling $R_c$ where $X=a$: the least-cap minimizer is unique for $R\in(R_0,R_c]$ (including contact), nonunique for $R\in(R_c,R_f)$, and uniquely the filled sphere of edge $R_f$ for $R\ge R_f$.
+\end{corollary}
+
+\begin{theorem}[Single radial threshold and finite-root criterion for free plateau total]\label{thm:free_total}
+Retain isolation and ceiling $R$, requiring only $m\ge l>0$. Set $t:=a/R\in(0,1)$, $k_0:=32\pi^2\sqrt{2}/3$, $D_{\mathrm{sc}}:=k_0^2 G^3 F^2 R^3$, \leavevmode\phantomsection\label{nt:Ch}$p_h:=A(h)^2$, $C_h(t):=p_h H_h(t)$ (where $H_h$ is the unit-total, unit-edge terminal band mass fraction and $\chi_h:=X/R$), and let $b_{\mathrm{fl}}\in[0,1)$ solve $p_{b_{\mathrm{fl}}}=\max(p_0,D_{\mathrm{sc}}l)$. For every $h_2>h_1\ge 0$, $C_{h_2}-C_{h_1}$ either stays strictly positive on $(0,1]$ or has a single zero $T(h_1,h_2)\in(0,1)$ (negative before, positive after). Consequently, $T_{b_{\mathrm{fl}}}:=\sup_{b_{\mathrm{fl}}<h<1}T(b_{\mathrm{fl}},h)<1$ is a single radial threshold: for $t>T_{b_{\mathrm{fl}}}$ only the floor total minimizes $M(a)$, whereas for $0<t<T_{b_{\mathrm{fl}}}$ every minimizing total strictly exceeds the floor and forces a unique band occupation. Every minimizing total is nonincreasing in $t$, and for any fixed $t$ all winners above the floor belong to the finite set of roots of $\alpha_{\mathrm{bnd}}+K_{\mathrm{bnd}}(tZ)=0$ with $h>b_{\mathrm{fl}}$, $p_h\le C_{b_{\mathrm{fl}}}(t)/t^3$, and $t<\chi_h$.
+\end{theorem}
+
+\begin{corollary}[Discontinuous jump in optimal plateau total and multi-upper bounds]\label{cor:jump}
+For floor $b_{\mathrm{fl}}=1/8$, the radial threshold obeys $0.395<T_{1/8}<0.420$; at $T_{1/8}$ the floor ties a distinct optimal total with $h>3/16$ exceeding $1.014$ times the floor mass, while at $t=0.395$ the floor is a strict local minimum that fails globally. More generally, for finitely many upper bounds $U_i>0$ at $t_i=r_i/R$ and one plateau lower bound $l>0$, setting $m_{\mathrm{bnd}}(h):=\min_i U_i/H_h(t_i)$ and $J_{\mathrm{bnd}}(h):=p_h/m_{\mathrm{bnd}}(h)$, the minimum squared cap over $\{h\in[0,1):m_{\mathrm{bnd}}(h)\ge l\}$ is $\min J_{\mathrm{bnd}}(h)/(k_0^2 G^3 R^3)$, attained at finitely many parameters.
+\end{corollary}
+
+\subsection{Relation to prior work}\label{sec:prior}
+Variational stability of spherical gravitational equilibria was analyzed by Lemou--M\'ehats--Rapha\"el~\cite{LMR10} (local Hamiltonian bounds at fixed equimeasurable angular momentum, without enclosed-mass radial ordering under a cap alone). Degenerate Thomas--Fermi core scalings and index-$3/2$ polytropes for fermionic dark matter were studied by Destri--de~Vega--S\'anchez~\cite{DdVS13} and Randall--Scholtz--Unwin~\cite{RSU16}, while Alvey et al.~\cite{Alvey20} compared Fermi and escape speeds in dwarf spheroidals. For the Schr\"odinger--Poisson ground state, existence and uniqueness are classical (Choquard--Stubbe--Vuffray~\cite{CSV08}); galactic rotation-curve constraints on ultralight solitons were examined by Bar--Blum--Sun~\cite{BBS22} (soliton overshoot), Benito et al.~\cite{Benito25} (core-halo scaling tension), and Panthi--Arham~\cite{PA26} (hierarchical SPARC core-halo inference). Nonparametric spherical inversion from a specified potential was reviewed by Lacroix--Stref--Lavalle~\cite{LSL18}, photometric polynomial tests in trial potentials by S\'anchez~Almeida et al.~\cite{SA26}, smooth radial truncations by Baes~\cite{Baes26}, and linear convex-hull halo-independent representations at fixed response by Gelmini--Huh--Witte~\cite{GHW17}. Our theorems analyze the self-consistent nonlinear enclosed-mass inverse problem across arbitrary measurable capped occupations—without fixing the potential or assuming energy monotonicity—establishing exact finite-band replacement, cap-free positive-mixture obstructions, infinitely switching least-cap minimizers, the sharp index-$1/2$ minimal-edge limit and $\sqrt{2\eta_{\mathrm{cap}}}$ occupation stability, and the plateau-branch uniqueness and free-total jump theory (while leaving open the general finite-band minimizer existence and above-floor tie questions in \cref{sec:open}). For observational tests in \cref{sec:obs}, we directly analyze all $175$ SPARC disk galaxies of Lelli--McGaugh--Schombert~\cite{SPARC16} and three Gaia DR3 Milky Way curves: P\~oder et al.~\cite{Poder23}, Jiao et al.~\cite{Jiao23}, and Feng et al.~\cite{Feng25}.
+
+\section{Mass matching, virial bounds, and pure-wave inversion}\label{sec:core_wave}
+
+\begin{proof}[Proof of \cref{thm:mass_match}]
+\emph{Step~1 (Density-law slope inequality and local existence).} Writing $w=\Phi(r)$, integrating~\eqref{eq:vp} in velocity yields \leavevmode\phantomsection\label{nt:Dw}
+\[
+D(w) := 4\pi\sqrt{2}\int_w^\infty F_*(e)(e-w)^{1/2}\,de,\qquad
+-D'(w) = 2\pi\sqrt{2}\int_w^\infty F_*(e)(e-w)^{-1/2}\,de,
+\]
+where integrating the second kernel over any potential interval and applying Tonelli's theorem recovers $D(w_1)-D(w_2)$. Continuity of $D'$ at any $w_0\ge 0$ follows by splitting at $w_0+\delta$: the near-end contribution is bounded by $2\pi\sqrt{2}\,F\sqrt{\delta}$, while on $[w_0+\delta,\infty)$ any $w\in[w_0-\delta/2,w_0+\delta/2]\cap[0,\infty)$ satisfies the $w$-independent integrable envelope $F_*(e)(e-w)^{-1/2}\le \sqrt{2}\,F_*(e)(e-w_0)^{1/2}/\delta$, which is integrable because $D(w_0)\le D(0)<\infty$, justifying dominated convergence. Thus $\rho$ strictly decreases wherever positive. At fixed $D>0$, set $T_D:=\frac{1}{2}(3D/(4\pi F))^{2/3}$ and $t=e-w$. Subtracting $F\1_{[0,T_D]}(t)$ from $F_*(w+t)$ has zero integral against $\sqrt{t}$, so multiplying by $\sqrt{t}(t^{-1}-T_D^{-1})$ gives a nonpositive integrand (strictly negative wherever the occupations differ off endpoints), yielding $-D'(w)\le 3D/(2T_D)$ with equality iff $F_*(w+\cdot)=F\1_{[0,T_D]}$ a.e. By the chain rule in~\eqref{eq:le32_scale}, $m'=x^2 y^{3/2}$ and $-m/x^2\le -(b/B)m/x^2\le y'\le 0$, so $H_{\mathrm{def}}:=y'+m/x^2\ge 0$ (continuing a.e.\ in vacuum by zero extension). Local existence and continuation of $\Phi$ follow by Banach contraction on the twice-integrated potential map (Lipschitz constant $\le 4\pi B G\Lip(D)r^2/6$ on small balls) together with $M\le 4\pi\rho_0 r^3/3$. For any global halo, a positive limiting density would force quadratic potential growth, contradicting $D(w)\to 0$ as $w\to\infty$; hence $R$ exists uniquely.
+
+\emph{Step~2 (Reference scaling and matched parameter ODE).} The same contraction constructs $(\theta,L)$ in~\eqref{eq:le32_ode}. A permanently positive solution would satisfy $-\theta'\ge x\theta^{3/2}/3$ and hence $\theta\le(1+x^2/12)^{-2}$, contradicting $\theta(x)\ge L(x)/x$ from integrating to infinity; hence $z<\infty$ with $\theta'(z)<0$. For $c>0$, set \leavevmode\phantomsection\label{nt:TcNc}$T_c(x):=c\theta(c^{1/4}x)$ and $N_c(x):=c^{3/4}L(c^{1/4}x)$, obeying $\partial_x T_c=-N_c/x^2$ and $\partial_x N_c=x^2(T_c)_+^{3/2}$. At fixed $x>0$, $\partial_c N_c\ge 3N_c/(4c)>0$ and $N_c$ spans $(0,\infty)$, so~\eqref{eq:cx_def} uniquely defines a differentiable $c(x)>0$. Since $m/x^3\to 1/3$ and $N_c/x^3\to c^{3/2}/3$, bracketing by $1\pm\epsilon$ proves $c(0+)=1$.
+
+Set $\delta_y:=y-T_{c(x)}(x)$ and let $K_{\mathrm{div}}\ge 0$ equal $x^2/\partial_c N_c$ times the divided difference of $s\mapsto(s_+)^{3/2}$ between $y$ and $T_c$ (derivative on the diagonal). Differentiating $m(x)=N_{c(x)}(x)$ and $\delta_y$ yields the exact linear system
+\begin{equation}\label{eq:c_d_ode}
+c' = K_{\mathrm{div}} \delta_y,\qquad \delta_y' + (\partial_c T_c)K_{\mathrm{div}} \delta_y = H_{\mathrm{def}}.
+\end{equation}
+Near $x=0$, $\partial_c T_c\to 1>0$, so the integrating factor $\exp(\int_\epsilon^x (\partial_c T_c)K_{\mathrm{div}})$ stays bounded below uniformly as $\epsilon\downarrow 0$ while $\delta_y(\epsilon)\to 0$. Integrating~\eqref{eq:c_d_ode} from $\epsilon\downarrow 0$ gives
+\[
+\delta_y(x) = \int_0^x H_{\mathrm{def}}(t)\exp\!\left(-\int_t^x (\partial_c T_c)K_{\mathrm{div}}\right)dt \ge 0,
+\]
+proving $\delta_y\ge 0$ and $c'\ge 0$ globally (including beyond the reference edge), with strict increase whenever $H_{\mathrm{def}}>0$ on positive measure inside matter. This establishes the mass and field inequalities and rigidity.
+
+\emph{Step~3 (Core density bound and quantitative $2/9$ rigidity).} Since $\theta\ge 1-x^2/6$, convexity gives $\theta_+^{3/2}\ge 1-x^2/4$ and hence $\theta\le 1-x^2/6+x^4/80$; at $x=\sqrt{3}$ this is $49/80<2^{-2/3}$, so $h<\sqrt{3}$. Putting $s=c^{1/4}x$, $m\le x^3/3$ gives $3s^3 L(s)\le x^6$. At $s=2$, the $3t^2/8$-mean of $\theta$ on $[0,2]$ is at least $3/5$, so convexity gives $3L(2)/8\ge(3/5)^{3/2}$ and $3\cdot 2^3 L(2)\ge 64(3/5)^{3/2}>27$. Thus for $x\le h$ we have $s<2$ and $\partial_c T_c=\theta(s)+s\theta'(s)/4\ge 1-s^2/4>0$ along $[1,c(x)]$, giving $y\ge T_c\ge\theta$, $R\ge ha$, and the product bound in~\eqref{eq:core_bounds}, all saturated by $F_*=F\1_{[0,E_0]}$, $b\equiv B$.
+
+For~\eqref{eq:rigidity}, set $s=(t/T_D)^{3/2}$ and $a_{\mathrm{occ}}(s):=F_*(w+t)/F\in[0,1]$, with $\int_0^\infty a_{\mathrm{occ}}\,ds=1$ and $-D'/(3D/(2T_D))=\frac{1}{3}\int_0^\infty a_{\mathrm{occ}}(s)s^{-2/3}\,ds$. Fixing masses $1-\eta$ on $[0,1]$ and $\eta$ on $[1,\infty)$, subtracting $\1_{[0,1-\eta]\cup[1,1+\eta]}$ and multiplying by $s^{-2/3}$ minus its right-endpoint value on each side gives a nonpositive integrand, maximizing the ratio at $\frac{1}{3}\int_0^{1-\eta}s^{-2/3}\,ds+\frac{1}{3}\int_1^{1+\eta}s^{-2/3}\,ds=(1-\eta)^{1/3}+(1+\eta)^{1/3}-1$. Subtracting from $1$ gives the exact deficit $2-(1-\eta)^{1/3}-(1+\eta)^{1/3}$ in~\eqref{eq:rigidity}. Its value and first derivative vanish at $\eta=0$, and its second derivative $\frac{2}{9}[(1-\eta)^{-5/3}+(1+\eta)^{-5/3}]\ge 4/9$ by convexity (exact at $\eta=0$), proving the sharp quadratic bound $\frac{2}{9}\eta^2$. Substituting $\delta_y$ into $c'=K_{\mathrm{div}}\delta_y$ and applying Tonelli's theorem with $L(c^{1/4}X)\ge L(X)$ yields $(m(X)/L(X))^{4/3}-1\ge c(X)-1=\int_0^X H_{\mathrm{def}}(t)\int_t^X K_{\mathrm{div}}(s)\exp(-\int_t^s (\partial_c T_c)K_{\mathrm{div}})\,ds\,dt$ (\cref{fig:profiles}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_reference_profiles.pdf}
+\caption{\textbf{(a)} Dimensionless density profiles of the filled index-$3/2$ Lane--Emden ball (\cref{thm:mass_match}), the monoenergetic index-$1/2$ polytrope (\cref{thm:edge_limit}), and the isolated pure Schr\"odinger--Poisson wave ground state (\cref{thm:wave_inv}). \textbf{(b)} Matched central parameter $c(x)$ of~\eqref{eq:cx_def} across the filled ball, a hollow shell, two disjoint bands, and $17$ random nonmonotone occupations, illustrating $c'(x)\ge 0$ everywhere.}
+\label{fig:profiles}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:virial}]
+At fixed density $\rho$, subtracting the filled velocity ball of radius $\sqrt{2T_D}$ and integrating against $|v|^2-2T_D$ yields a nonnegative product (zero only at filling), giving $\sigma^2\ge 2T_D/5$ and the sharp packing bound in~\eqref{eq:virial}. In energy coordinates, $P=\frac{8\pi\sqrt{2}}{3}\int_w^\infty F_*(e)(e-w)^{3/2}\,de$ satisfies $P'=-\rho\Phi'$ by the Tonelli argument of \cref{thm:mass_match}; integrating against $4\pi t^3$ by parts yields the virial identity in~\eqref{eq:virial}. On $[0,R]$, $\rho\ge\rho_0/2$ and $M\ge 2\pi\rho_0 t^3/3$ give $P(0)-P(R)\ge\pi G\Sigma_0^2/6$. For finite isolated mass, $\Phi(\infty)<\infty$, so the essential upper occupied energy $E_*\le\Phi(\infty)$ is finite and $3\sigma^2\le 2(E_*-\Phi)\to 0$ at the occupied boundary.
+
+For any prescribed $s=\sigma_\infty>0$ at $B=1$, \leavevmode\phantomsection\label{nt:Feps}set $F_\epsilon(e):=(1-\epsilon)F\1_{e<T_\epsilon}+\epsilon F e^{-e/s^2}$ with $T_\epsilon:=E_0[(1-\epsilon F(2\pi s^2)^{3/2}/\rho_0)/(1-\epsilon)]^{2/3}$. For small $\epsilon>0$, $F_\epsilon$ has exact central density $\rho_0$, cap $F$, and Gaussian tail dispersion $s$. The potential must diverge (else the Gaussian leaves a positive limiting density), so beyond $T_\epsilon$ only the Gaussian remains and $\sigma(r)\to s$. On every bounded potential interval, the density laws converge uniformly to the filled law with a uniform Lipschitz bound $C>0$; Gronwall's inequality on the twice-integrated potential difference gives $|\Delta\Phi(r)|\le\delta(e^{2\pi G C r^2}-1)/C\to 0$ uniformly on compact intervals, yielding uniform mass convergence and half-radius convergence by strict crossing.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:wave_inv}]
+\emph{Step~1 (Ground-state existence, uniqueness, and log-slope monotonicity).} Local contraction on the twice-integrated equations~\eqref{eq:sp_ode} gives existence, uniqueness, and continuous dependence on compact intervals. Shooting in $\alpha=-U(0)>0$ starts with $u''(0)=-\alpha/3<0$; stopping at the first zero ($u'<0$ by linear uniqueness) or first positive minimum ($U>0$ since $\int t^2 U u=0$) defines two disjoint open sets in $(0,\infty)$. Small $\alpha$ give a turn (near $\alpha=0$, $U,u'>0$ immediately); large $\alpha$ rescaled via $t=\sqrt{\alpha}x, V=U/\alpha$ converge on $[0,3\pi/2]$ to $(\sin t/t,-1)$ and cross zero while $V<0$. A boundary parameter yields a globally positive decreasing solution. Here $U$ must become positive (else \leavevmode\phantomsection\label{nt:spaux}$Y_{\mathrm{sp}}:=xu>0$ is concave, hence $Y_{\mathrm{sp}}'\ge 0$ and $S'=Y_{\mathrm{sp}}^2$ forces $U\to+\infty$). Once $U\ge k^2>0$, convexity of $Y_{\mathrm{sp}}$ and $Y_{\mathrm{sp}}\le x$ force $Y_{\mathrm{sp}}\downarrow 0$, $Y_{\mathrm{sp}}'\uparrow 0$, and $(e^{-kx}(Y_{\mathrm{sp}}'+kY_{\mathrm{sp}}))'\ge 0\implies Y_{\mathrm{sp}}'\le -kY_{\mathrm{sp}}$; exponential decay gives finite $S(\infty),U(\infty)>0$, and taking $k\uparrow K:=\sqrt{U(\infty)}$ with the reverse bound $Y_{\mathrm{sp}}'\ge -KY_{\mathrm{sp}}$ proves $-\lim(\log u)'=K$. For two positive decaying shots with $U_2(0)>U_1(0)$, $[x^2(u_1u_2'-u_2u_1')]'=x^2(U_2-U_1)u_1u_2$ makes $u_2/u_1$ and $S_2-S_1$ increase forever, contradicting decay of the Wronskian; thus the ground state is unique.
+
+Putting $p_{\mathrm{sp}}(x):=-xu'/u>0$ and $J_{\mathrm{sp}}:=-2U-xU'$, direct differentiation gives $xp_{\mathrm{sp}}'=p_{\mathrm{sp}}^2-p_{\mathrm{sp}}-x^2 U$ and $p_{\mathrm{sp}}''-(2p_{\mathrm{sp}}-2)p_{\mathrm{sp}}'/x=J_{\mathrm{sp}}$, where $J_{\mathrm{sp}}'=-U'-xu^2<0$ with $J_{\mathrm{sp}}(0)=2\alpha>0$, $J_{\mathrm{sp}}(\infty)=-2U(\infty)<0$, and $p_{\mathrm{sp}}'\sim 2\alpha x/3$ near zero. Multiplying by $\exp(-\int_1^x(2p_{\mathrm{sp}}-2)dt/t)$ shows the weighted derivative increases then strictly decreases; if it ever vanished, $p_{\mathrm{sp}}$ would decrease thereafter, contradicting $p_{\mathrm{sp}}/x\to K>0$. Hence $p_{\mathrm{sp}}'>0$ everywhere, proving strictly increasing negative logarithmic density slope $2p_{\mathrm{sp}}$ and~\eqref{eq:wave_ids}.
+
+\emph{Step~2 (Two-radius inversion and finite-box wave equivalence).} For the filled ball on $(0,z)$, setting $p_L:=-x\theta'/\theta$ and differentiating $x^3(\frac{1}{2}\theta'^2+\frac{2}{5}\theta^{5/2})+\frac{1}{2}x^2\theta\theta'$ gives $\frac{7}{10}x^2\theta^{5/2}>0$, whence $p_L^2-p_L+\frac{4}{5}x^2\sqrt{\theta}>0$ and $xp_L'=p_L^2-p_L+x^2\sqrt{\theta}>0$. Thus both reference densities $D\in\{\theta^{3/2},u^2\}$ have strictly increasing negative logarithmic slope on their positive domains. For $A\in\{L,S\}$, writing $A(x)/(xA'(x))=\int_0^1 v^2[D(xv)/D(x)]\,dv$, each interior integrand increases strictly in $x$, so $xA'/A$ strictly decreases up to the edge (zero beyond $z$ for $L$), and logarithmic differentiation proves strict decrease of $A(qt)/A(t)$ from $q^3$ down to $1$. For the kinetic class, matching at $r_1$ with central density $\rho_c=\rho_0 c^{3/2}$, scale $a_c=a c^{-1/4}$, and $t=r_1/a_c$ gives $M_2\ge M_1 L(qt)/L(t)$ by \cref{thm:mass_match}, forcing $t\ge t_L$ and eliminating $\rho_c=M_1 t^3/(4\pi r_1^3 L(t))$ yields~\eqref{eq:two_rad} (saturated by the reference at $t_L$ with $b\equiv B$). Eliminating $\rho_0=M_1 t^3/(4\pi r_1^3 S(t))$ yields the unique $\mu$ in~\eqref{eq:two_rad} (\cref{fig:tworad_mix}(a)). For finite boxes at fixed $\mu>0$, writing $c_{\mathrm{w}}:=a_w^{-1}$ gives $M(r)=\frac{\hbar^2}{2G\mu^2 r}(c_{\mathrm{w}}r)S(c_{\mathrm{w}}r)$, which increases strictly and continuously from $0$ to $\infty$ with $c_{\mathrm{w}}$; thus a common $c_{\mathrm{w}}$ exists iff every pair $i<j$ obeys $M_j/M_i\in[l_j/u_i,u_j/l_i]$, i.e.\ $t_S(u_j/l_i)\le c_{\mathrm{w}}r_i\le t_S(l_j/u_i)$ whenever nontrivial, which via $M(r_j)=\frac{\hbar^2(c_{\mathrm{w}}r_i)S(q_{ij}c_{\mathrm{w}}r_i)}{2G r_i\mu^2}$ is equivalent to $\mu\in\bigcap_{i<j}[\mu_{\mathrm{lo}}(l_i,u_j),\mu_{\mathrm{hi}}(u_i,l_j)]\cap(0,\infty)$ in~\eqref{eq:mu_lohi}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_two_radius_and_mixture.pdf}
+\caption{\textbf{(a)} Strictly decreasing two-radius mass ratios $L(2t)/L(t)$ and $S(2t)/S(t)$ establishing the unique inversions of \cref{thm:wave_inv}. \textbf{(b)} Single-kernel shell-slope contrast $(A-B_1)/(B_1-C_1)$ versus the positive-mixture floor $\kappa-1\approx 0.1532$ of \cref{thm:mixture}, separating the strictly concave triple $(100,793,812)$ for every finite phase-space cap.}
+\label{fig:tworad_mix}
+\end{figure}
+
+\section{Finite-data inverse problem, mixture obstruction, and edge preservation}\label{sec:inverse_edge}
+
+\begin{proof}[Proof of \cref{thm:trunc_grid}]
+\emph{Step~1 (Mass differential and tail cone).} \leavevmode\phantomsection\label{nt:invaux}Put $W_*:=\Phi(R_*)$, $Ih(r):=4\pi\int_0^r t^2 h(t)\,dt$, and $Vh(r):=G\int_0^r b(s)Ih(s)s^{-2}\,ds$ ($|Vh(r)|\le 4\pi B G\int_0^r t|h(t)|\,dt$). For any continuous forcing $q_{\mathrm{f}}$, the Picard series for $h=q_{\mathrm{f}}+D'(\Phi)Vh$ converges uniformly (norm of $m$-th power $\le(4\pi B G\|D'\|_\infty R_*^2/2)^m/m!$), defining a bounded linear map $\mathcal{L}q_{\mathrm{f}}:=(Ih(r_i))_{i=1}^n$. Choosing $n$ unit-mass bumps supported in successive shells $(r_{i-1},r_i)$ shows $\mathcal{L}$ is surjective. Perturbing $F_*$ by finitely many bounded increments $v_j$ supported in a bounded subset of $(W_*+1,\infty)$ yields $C^1$ density laws near $[0,W_*]$; Gronwall iteration gives $\|\Delta\rho\|_\infty\le\delta\exp(2\pi B G\Lambda_1 R_*^2)$ for law differences $\le\delta$, establishing $C^1$ differentiability of the mass vector with columns $\mathcal{L}(D_j(\Phi))$ and uniform $C^1$ convergence under truncation $F_*\1_{[0,H_{\mathrm{cut}}]}$ as $H_{\mathrm{cut}}\to\infty$.
+
+If $F_*$ has unbounded essential support, allow increments $(F-F_*)\1_A$ and $-F_*\1_A$ on bounded measurable $A\subset(W_*+1,\infty)$. Any nonzero row $a\in\R^n$ pairs as $4\pi\sqrt{2}\int v(e)Q_a(e)\,de$ with $Q_a(e):=a\mathcal{L}(\sqrt{e-\Phi(\cdot)})$. Expanding $\sqrt{1-\Phi/e}$ at $e\to\infty$, some power $\Phi^m$ has nonzero $a\mathcal{L}$-pairing (else Bernstein polynomial approximation on $t=\Phi/W_*\in[0,1]$ gives $a\mathcal{L}=0$, contradicting surjectivity). Hence $Q_a(e)$ has a strict eventual sign; finite central density supplies slack arbitrarily far out and unbounded support supplies occupation arbitrarily far out, producing a strictly positive pairing for every $a\neq 0$.
+
+\emph{Step~2 (Exact bounded-support, finite-band, and outer-dispersion realizations).} Compactness of the unit sphere gives finitely many columns (matrix $A_{\mathrm{col}}$) whose convex hull contains a ball about $0$, yielding a strictly positive null vector $p_{\mathrm{null}}>0$ and right inverse $J_{\mathrm{ri}}$. Setting $s=\tau p_{\mathrm{null}}+J_{\mathrm{ri}}y$ ($|y|\le c\tau$, small $\tau>0$) keeps all coefficients nonnegative with sum $<1$. Fixing $\tau$ small and $H_{\mathrm{cut}}$ large makes $y\mapsto y+m_*-P_{H_{\mathrm{cut}}}(\tau p_{\mathrm{null}}+J_{\mathrm{ri}}y)$ a $1/2$-contraction on $\{|y|\le c\tau\}$ for every target $m_*$ within $c\tau/4$ of $P(0)$, proving exact bounded-support replacement and interiority.
+
+To obtain finitely many $\{0,F\}$-bands on $[0,H_{\mathrm{cut}}]$, partition $[0,H_{\mathrm{cut}}]$ into $N$ cells of width $\Delta=H_{\mathrm{cut}}/N$ and in each cell fill at height $F$ only the initial segment of length $F^{-1}\int_{\mathrm{cell}}f_y$. Uniform oscillation bounds give $C^1$ convergence of the rounded density laws and their $y$-derivatives (since differentiating a moving upper endpoint contributes $4\pi\sqrt{2}\sqrt{(e_{\mathrm{end}}-w)_+}\int_{\mathrm{cell}}\partial_y f_y$, within $O(\sqrt{\Delta})$ of the unrounded derivative), preserving the contraction for large $N$. The last nonempty filled band forces a finite spatial edge $R_e$: if $\Phi<E_*$ everywhere then $\Phi\uparrow E_*$ and $v_{\mathrm{ed}}:=E_*-\Phi$ would satisfy $-v_{\mathrm{ed}}'\ge c_1 r v_{\mathrm{ed}}^{3/2}\implies v_{\mathrm{ed}}=O(r^{-4})$, contradicting $v_{\mathrm{ed}}(r)\ge G M(r)/r$. Alternatively, appending $F e^{-(e-H_{\mathrm{cut}})/s^2}/H_{\mathrm{cut}}$ above large $H_{\mathrm{cut}}$ changes the density law and its derivative by $O(H_{\mathrm{cut}}^{-1/2})$ with zero $y$-derivative, preserving the contraction while forcing $\Phi\to\infty$ and asymptotic dispersion $s$.
+
+\emph{Step~3 (Grid criterion~\eqref{eq:grid_crit}).} At fixed $H_{\mathrm{cut}}$, cell-averaging and rounding down to $F\{0,1/N,\dots,1\}$ plus freezing $\widehat{\Phi}$ on radial cells changes the mass vector uniformly by at most $\epsilon_{H_{\mathrm{cut}},N}=O(1/N)$ via Step~1's Gronwall bound. Conversely, any minimizing sequence on $[0,H_{\mathrm{cut}}]$ has a diagonal subsequence converging in average on every dyadic cell, defining $L^2$-bounded martingale steps $f_j\in[0,F]$ with $\|f_k-f_j\|_2^2=\|f_k\|_2^2-\|f_j\|_2^2$; passing to summable differences yields an a.e.\ limit $f\in[0,F]$ whose density law and mass vector converge uniformly, proving attainment and~\eqref{eq:grid_crit}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:mixture}]
+Put $s:=r^2$ and $P_{\mathrm{sq}}(s):=\Phi(\sqrt{s})$. Then $P_{\mathrm{sq}}'(s)=G b(r)M(r)/(2r^3)>0$ is nonincreasing by hypothesis; extend $P_{\mathrm{sq}}$ linearly beyond $R_*^2$. For each $e>0$ with $d_e:=P_{\mathrm{sq}}^{-1}(e)$ and $g_e(s):=\sqrt{(e-P_{\mathrm{sq}}(s))_+}$, define on $0\le s<d_e$
+\[
+B_e(s) := \frac{2}{\pi}\int_s^{d_e}\frac{-g_e'(x)}{\sqrt{x-s}}\,dx
+= \frac{1}{\pi}\int_0^1 \sqrt{\frac{P_{\mathrm{sq}}(x(u))-P_{\mathrm{sq}}(s)}{x(u)-s}}\,\frac{du}{\sqrt{u(1-u)}},
+\]
+where $x(u)=P_{\mathrm{sq}}^{-1}((1-u)P_{\mathrm{sq}}(s)+ue)$. As $s$ increases, both secant endpoints move right, so the secant slope weakly decreases by concavity of $P_{\mathrm{sq}}$. Setting $B_e=0$ for $s\ge d_e$ makes $B_e(s)=\nu_e((s,\infty))$ the tail of a finite positive measure $\nu_e$. Integrating by parts and using $\int_s^z [(x-s)(z-x)]^{-1/2}dx=\pi$ yields $\int\sqrt{(t-s)_+}\,d\nu_e(t)=g_e(s)$. Weighting by $4\pi\sqrt{2}F_*(e)\,de$ and setting $T=\sqrt{t}$ decomposes $\rho(r)$ as a positive mixture of $\sqrt{(T^2-r^2)_+}$, whose enclosed mass is $\frac{\pi^2}{4}T^4 J(\min(r/T,1))$, proving~\eqref{eq:Jmix} and the linear box inequality.
+
+For radii $(1,2,3)$ and shell averages $(A,B_1,C_1)$ per increment of $r^3$, subtracting each kernel's value at $r=3$ leaves a remainder whose ratio to $\sqrt{9-r^2}$ is nonincreasing on $[0,3]$ (by squaring for $T\le 3$ and rationalizing $\sqrt{9-r^2}/(\sqrt{T^2-r^2}+\sqrt{T^2-9})$ for $T>3$). Cross-multiplying over the first two shells gives $A-B_1\ge(\kappa-1)(B_1-C_1)$ with $\kappa=7J(1/3)/[J(2/3)-J(1/3)]>1.153$ (\cref{fig:tworad_mix}(b)), strictly excluding $(100,793,812)$ where $(A,B_1,C_1)=(100,99,1)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:edge_plat}]
+\emph{Step~1 (Adjoint row and Abel endpoint contradiction).} Work on $[0,E]$ with $R_*=R_e$ (if preserving an edge, take the interior masses, $M(R_e)$, and $\Phi(R_e)=E$ as observables; otherwise only interior masses up to $R_*$ with $W_*=\Phi(R_*)<E$). Allowing increments $(F-f)\1_A$ and $-f\1_A$ on $A\subset(0,E)$, suppose a nonzero row $(a_1,\dots,a_n,d_\Phi)$ has all pairings nonpositive. Solve the backward adjoint equation $(r^2 z')'=4\pi G r^2 D'(\Phi)z$ with $z(R_*-)=a_n$, $z'(R_*-)=-G d_\Phi/R_*^2$, jumps $z(r_i-)-z(r_i+)=a_i$, and continuous $z'$. Integrating $r^2(zu'-z'u)/G$ across shells expresses the row on direct forcing $q_{\mathrm{f}}$ as $4\pi\int_0^{R_*}r^2 z q_{\mathrm{f}}\,dr$. Changing variable to $w=\Phi(r)$ with \leavevmode\phantomsection\label{nt:hQ}$h_{\mathrm{adj}}(w):=r^4 z(r)/(G M(r))$ and $Q(e):=\int_0^{\min(e,W_*)}h_{\mathrm{adj}}(w)\sqrt{e-w}\,dw$ gives pairing $16\pi^2\sqrt{2}\int v Q\le 0$, so $Q\le 0$ a.e.\ on $\{f<F\}$ and $Q\ge 0$ a.e.\ on $\{f>0\}$. Under either hypothesis (i) or (ii), $Q$ has one weak sign on $(0,E)$ and a sequence of zeros tending to $E-$.
+
+If $W_*<E$, $Q$ is real analytic on $(W_*,\infty)$ and vanishes there, forcing $\int_0^{W_*} h_{\mathrm{adj}}(w)w^k\,dw=0$ for every integer $k\ge 0$, contradicting $h_{\mathrm{adj}}\not\equiv 0$. If $W_*=E$, continue $M\equiv M(R_e)$, $\Phi$, and $z$ into vacuum across $E$. Writing $L_{\mathrm{ed}}:=GM(R_e)/R_e>0$, since $D(E)=D'(E)=0$, $h_{\mathrm{adj}}$ stays $C^2$ at $E$ and is a linear combination of $(E+L_{\mathrm{ed}}-w)^{-4}$ and $(E+L_{\mathrm{ed}}-w)^{-3}$, obeying
+\begin{equation}\label{eq:edge_ode}
+L_{\mathrm{ed}}^2 h_{\mathrm{adj}}''(E) - 8 L_{\mathrm{ed}} h_{\mathrm{adj}}'(E) + 12 h_{\mathrm{adj}}(E) = 0.
+\end{equation}
+Without loss of generality $Q\ge 0$ on $(0,E)$. Continuing $Q$ slightly past $E$, the Abel transform
+\[
+A_{\mathrm{ab}}(x) := \int_0^x Q(e)(x-e)^{-1/2}\,de = \frac{\pi}{2}\int_0^x(x-w)h_{\mathrm{adj}}(w)\,dw
+\]
+satisfies $A_{\mathrm{ab}}''=\frac{\pi}{2}h_{\mathrm{adj}}$, so $Q\not\equiv 0$ below $E$. Splitting $h_{\mathrm{adj}}$ into a $C^2$ piece supported near $E$ and a remainder supported away from $E$ gives $Q'''(E+t)-Q'''(E)=o(\sqrt{t})$ as $t\downarrow 0$. Accumulating zeros force $Q^{(j)}(E)=0$ ($0\le j\le 3$), so $Q(E+t)=o(t^{7/2})$ and dropping $(E,E+t)$ from $A_{\mathrm{ab}}(E+t)$ costs $o(t^4)$. Hence the $k$-th forward difference ($k=2,3,4$) of $A_{\mathrm{ab}}$ at $E$ divided by $t^k$ has strict sign $(-1)^k$ (from integrating against $Q\ge 0$ the $k$-th derivative of $(x-e)^{-1/2}$), forcing $h_{\mathrm{adj}}(E)>0$, $h_{\mathrm{adj}}'(E)<0$, and $h_{\mathrm{adj}}''(E)>0$, contradicting~\eqref{eq:edge_ode}.
+
+Thus every nonzero row has a positive pairing; applying the rounding proof of \cref{thm:trunc_grid} on $[0,E]$ with the last energy cell filled from its right end keeps $R_e$ as the exact vacuum boundary and preserves an open neighborhood of targets. For the cap infimum assertion, any strictly larger trial cap supplies strict slack everywhere, triggering condition (i) (or \cref{thm:trunc_grid} if unbounded).
+
+\emph{Step~2 (Plateau compactness~\eqref{eq:plat_bound}).} Equality $M(r_i)=M(r_j)=m_*$ forces vacuum on $[r_i,\infty)$, total mass $m_*$, and $E\le\Phi(r_i)$. At any $r>0$, the filled sphere matched at $r$ has total mass $\le m_*$ by \cref{thm:mass_match}, so its central density is at most that of the total-mass filled reference, giving $M(r)\le M_F(r)$, $r_i\ge z a_F$, and $E\le\Phi_F(r_i)$ by field integration (with equality at $r_i=za_F$ forcing $\delta_y=0$ in~\eqref{eq:c_d_ode} and hence central filling). Any minimizing sequence of caps $F_k\downarrow F_{\inf}$ is bounded below by \cref{thm:wave_inv} on the plateau pair and obeys a uniform energy cutoff $\Phi_{F_0}(r_i)$; extracting a diagonal cell-average limit as in \cref{thm:trunc_grid} attains $F_{\inf}$ while preserving all closed boxes.
+\end{proof}
+
+\section{Outer-shell comparison, infinite switching, and the index-1/2 edge limit}\label{sec:shell_edge}
+
+\begin{proof}[Proof of \cref{thm:shell_switch}]
+\emph{Step~1 (Outer-shell comparison~\eqref{eq:shell_bound}).} By \cref{thm:edge_plat}, $E\le\Phi(R)$. \leavevmode\phantomsection\label{nt:shaux}Put $\xi_{\mathrm{sh}}:=R/r-1$ and $w_{\mathrm{sh}}(\xi_{\mathrm{sh}}):=R(E-\Phi(r))/(G m_*)$. Then $w_{\mathrm{sh}}(0)\le 0$, $w_{\mathrm{sh}}'(\xi_{\mathrm{sh}})=M(r)/m_*$, and $w_{\mathrm{sh}}''\ge -A(1+\xi_{\mathrm{sh}})^{-4}(w_{\mathrm{sh}})_+^{3/2}$ by~\eqref{eq:vp}. Both $w_{\mathrm{sh}},U_A\le \xi_{\mathrm{sh}}$, so $U_A'\ge 1-\frac{2}{5}A d^{5/2}\ge 3/5$. Setting $v_{\mathrm{sh}}:=w_{\mathrm{sh}}-U_A$ gives $v_{\mathrm{sh}}''+q_{\mathrm{sh}}v_{\mathrm{sh}}=g_{\mathrm{sh}}\ge 0$ with $v_{\mathrm{sh}}(0)\le 0$, $v_{\mathrm{sh}}'(0)=0$, and $0\le q_{\mathrm{sh}}\le Q_*:=\frac{3}{2}A\sqrt{d}$. Solving $p_{\mathrm{sh}}''+q_{\mathrm{sh}}p_{\mathrm{sh}}=0$ with $p_{\mathrm{sh}}(d)=1,p_{\mathrm{sh}}'(d)=0$ yields $p_{\mathrm{sh}}\in[1/4,1]$ on $[0,d]$ (since $Q_* d^2/2\le 3/4$) and $p_{\mathrm{sh}}'(0)=\int_0^d q_{\mathrm{sh}}p_{\mathrm{sh}}>0$. Integrating $(p_{\mathrm{sh}}v_{\mathrm{sh}}'-p_{\mathrm{sh}}'v_{\mathrm{sh}})'=p_{\mathrm{sh}}g_{\mathrm{sh}}$ gives $v_{\mathrm{sh}}'(d)=-p_{\mathrm{sh}}'(0)v_{\mathrm{sh}}(0)+\int_0^d p_{\mathrm{sh}}g_{\mathrm{sh}}\,d\xi_{\mathrm{sh}}\ge 0$, proving~\eqref{eq:shell_bound}, strict decrease in $A$, and the equality characterization.
+
+\emph{Step~2 (Infinitely switching minimizer and regular separating row).} In normalized energy $[0,1]$, solve $w''+2w'/t=\frac{3}{2}\int_w^1 f(e)\sqrt{e-w}\,de$ ($w(0)=w'(0)=0$, $m_{\mathrm{nd}}=t^2 w'$) to its edge $Z$ ($w(Z)=1$, $N=m_{\mathrm{nd}}(Z)$); physical scaling gives $A=\sqrt{NZ^3}$ (with $A_0=\sqrt{L(z)z^3}$ at full filling and $A>A_0$ otherwise by \cref{thm:edge_plat}). For $0<b_0<1/2$, delete $(b_0 4^{-j}/2, b_0 4^{-j})$ ($j\ge 0$) from $[0,1]$; its $A$-value approaches $A_0+$ continuously as $b_0\downarrow 0$. Choosing $b_0$ small enough that $A<A(\1_{[1/2,1]})$, continuity in $h\in[0,1/2]$ matches $A$ with a single band $\1_{[h,1]}$. Scaling both to common $(R,m_*)$ and picking $s<R$ with $Ad^{5/2}\le 1$ and both normalized potentials $>1/2$ at $s$ makes both saturate~\eqref{eq:shell_bound}, so both minimize the cap (\cref{fig:shell_sw}). On $r<s$, $rz$ solves a homogeneous regular ODE; any nonzero initial data would give $Q$ a strict sign near $0$, contradicting alternating filled/vacant bands near $e=0$. Hence $z\equiv 0$ on $[0,s)$ and $Q\equiv 0$ on $(0,\Phi(s)]$, while propagating $z(s+)=1,z'(s+)=0$ outwards reproduces $p_{\mathrm{sh}}>0$ and yields a valid separating row.
+
+For a general plateau minimizer of \cref{thm:edge_plat}, include energy dilation $f_s(e/\lambda)$ (and edge-radius variation if $R_e<r_i$) with observable $\Phi(R_e)-\lambda E$. If every row had a positive pairing, shrinking all masses by $(1-\epsilon)$ and rescaling back (mapping $\Phi,M\mapsto \beta\Phi,\beta M$ and $f(e)\mapsto \beta^{-1/2}f(e/\beta)$) would lower the cap, impossible. The resulting separator satisfies $fQ=FQ_+$ and $fQ'=F(Q_+)'$ a.e.; pairing the dilation column gives $0=16\pi^2\sqrt{2}F E Q_+(E)-d_\Phi E$ (hence $d_\Phi=16\pi^2\sqrt{2}F Q(E)\ge 0$, zero if $R_e$ can vary), and integrating the adjoint across shells gives $-Gd_\Phi-\lim_{r\downarrow 0}r^2 z'(r)=-16\pi^2\sqrt{2}GF Q_+(E)$, forcing $\lim_{r\downarrow 0}r^2 z'(r)=0$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_shell_and_switching.pdf}
+\caption{\textbf{(a)} Occupied normalized energy bands for the $24$-gap truncation of the infinitely switching minimizer ($b_0=0.45$) and its matched single-band minimizer $[0.4244,1]$ sharing identical $(A,R,m_*)$ (\cref{thm:shell_switch}). \textbf{(b)} Exact collapse of both outward profiles onto the inward outer-shell ceiling $U_A'(R/r-1)$ across $r/R\in[0.82,1]$ ($M(0.84R)/m_*=0.95046132453$ to $11$ digits).}
+\label{fig:shell_sw}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:edge_limit} and \cref{cor:triple_edge}]
+\emph{Step~1 (Index-$1/2$ concentration and sharp edge infimum).} Existence and finite zero $\zeta<\infty$ of $(\vartheta,P)$ follow as in \cref{thm:mass_match}. On $t=r/R_e\in(0,1]$, recall $H(t)=M(R_e t)/m_*$ and \leavevmode\phantomsection\label{nt:VC}define $V_C(t):=\int_t^1 C(y)y^{-2}\,dy$ and $T_{\mathrm{op}}C(t):=\int_0^t y^2\sqrt{V_C}/\int_0^1 y^2\sqrt{V_C}$, so $T_{\mathrm{op}}B=B$. Since $\rho/\sqrt{E-\Phi}$ integrates $\sqrt{(1-(E-e)/(E-\Phi))_+}$ against $f(e)\,de$, it strictly decreases in $r$. Thus $H/C$ nonincreasing implies $V_H/V_C$ nonincreasing, $\rho/\sqrt{V_C}$ strictly decreasing, and $H/(T_{\mathrm{op}}C)$ strictly decreasing. Iterating from $C_0=t^3$ contracts $\sup(C_j/B)/\inf(C_j/B)$ to its square root at every step, giving $C_j/B\to 1$ uniformly and strict decrease of $H/B$. Setting $p_{1/2}:=-x\vartheta'/\vartheta$ gives $xp_{1/2}'=p_{1/2}^2-p_{1/2}+x^2/\sqrt{\vartheta}>0$ (immediate for $p_{1/2}\ge 1$; for $p_{1/2}<1$, $p_{1/2}\le x^2/(3\vartheta)$ and $x^2/(3\sqrt{\vartheta})\le p_{1/2}$ imply $x^2<3$, $\vartheta>1/2$, and $x^2/\sqrt{\vartheta}>p_{1/2}$), so $B(r_j/R)/B(r_i/R)$ increases strictly from $1$ to $(r_j/r_i)^3$, proving $R_e>R_0$. Narrow unit-integral bands $\epsilon^{-1}\1_{[1-\epsilon,1]}$ converge uniformly in normalized mass to $B$ with error $O(\epsilon)$ (rationalizing the density difference gives $|\Delta D|\le(\epsilon+|\Delta w|)/\sqrt{\vartheta}$, integrated via Gronwall through the integrable singularity $1/\sqrt{\vartheta}$), proving sharpness of $R_0$.
+
+\emph{Step~2 (Asymptotic profile convergence and gravitational-response summation).} Take any sequence (even one-sided $M(r_i)\le M_i$, $M(r_j)\ge k M_i$) with $R\downarrow R_0$, and set $h_{\mathrm{rat}}:=H/B$, $g_{\mathrm{rat}}:=H'/B'$, $q_{\mathrm{rat}}:=v/V$ ($v=V_H, V=V_B$), and $j_{\mathrm{rat}}:=J_{\mathrm{bd}}/c_B$ ($J_{\mathrm{bd}}:=4\pi R^3\rho/(m_*\sqrt{v})$). Define the averaging operators $\mathcal{P}_{\mathrm{av}}f(t):=\int_0^t f\,dB/B(t)$ and $\mathcal{T}_{\mathrm{av}}f(t):=\int_t^1 f(y)B(y)y^{-2}\,dy/V(t)$, so $h_{\mathrm{rat}}=\mathcal{P}_{\mathrm{av}}g_{\mathrm{rat}}$, $q_{\mathrm{rat}}=\mathcal{T}_{\mathrm{av}}h_{\mathrm{rat}}$, $g_{\mathrm{rat}}=j_{\mathrm{rat}}\sqrt{q_{\mathrm{rat}}}$, and for $0<x<y<1$ the ordered difference $\Delta f(x,y):=f(x)-f(y)$ obeys positive integral identities
+\begin{equation}\label{eq:diff_ops}
+\Delta(\mathcal{P}_{\mathrm{av}}f)(x,y) = \frac{\int_0^x\int_x^y \Delta f(s,t)\,dB(t)\,dB(s)}{B(x)B(y)},\qquad
+\Delta(\mathcal{T}_{\mathrm{av}}f)(x,y) = \frac{\int_x^y\int_y^1 \Delta f(s,t)\,d\nu(t)\,d\nu(s)}{V(x)V(y)},
+\end{equation}
+denoted $\mathcal{P}\Delta f,\mathcal{T}\Delta f$ ($d\nu=B(y)y^{-2}\,dy$). With $a=r_i/R\to a_0$, $b=\min(1,r_j/R)\to b_0$, squeezing $k\le H(b)/H(a)\le B(b)/B(a)\to k$ forces $h_{\mathrm{rat}}(a)-h_{\mathrm{rat}}(b)\to 0$. By~\eqref{eq:diff_ops}, $g_{\mathrm{rat}}$ has vanishing oscillation on compact subintervals of $(0,b_0)$ with limit $d=\lim h_{\mathrm{rat}}(a)\ge 1$; if $d>1$, then $h_{\mathrm{rat}}\le 1/B<(1+d)/2$ near $1$ would force $\liminf \Delta q_{\mathrm{rat}}>0$ inside $(a_0,b_0)$ via $\mathcal{T}$, contradicting $g_{\mathrm{rat}}(x)/g_{\mathrm{rat}}(y)\to 1$. Hence $d=1$, $H\to B$ uniformly on $[0,1]$, $m_*\to m_0$, and $h_{\mathrm{rat}},q_{\mathrm{rat}},g_{\mathrm{rat}},j_{\mathrm{rat}}\to 1$ uniformly on compact interior intervals.
+
+In binding coordinate $p=(E-e)R/(Gm_*)$, setting $\ell_{\mathrm{bd}}(p):=f_0(p)\sqrt{(1-p/v)_+}$ and $w_{\mathrm{bd}}:=\int \ell_{\mathrm{bd}}\,dp=2c_B j_{\mathrm{rat}}/(3A)$ gives $\int p \ell_{\mathrm{bd}}\,dp\ge w_{\mathrm{bd}}^2(\frac{1}{2}+\eta_{\mathrm{bd}}^2)$ (where $\eta_{\mathrm{bd}}:=w_{\mathrm{bd}}^{-1}\int_{w_{\mathrm{bd}}}^\infty \ell_{\mathrm{bd}}\,dp$), yielding $-A j_{\mathrm{rat}}'\ge\frac{c_B}{6}(1+2\eta_{\mathrm{bd}}^2)j_{\mathrm{rat}}^2 H/(t^2 v^2)$. Iterating $\liminf A\Delta h_{\mathrm{rat}}\ge L_n$ with $L_0=0$ and $L_{n+1}=\mathcal{P}(\frac{c_B}{6}\Delta(-1/V)+\frac{1}{2}\mathcal{T}L_n)$ converges geometrically (norm $\le 1/2$ per step) to the exact fixed point $L_\infty=\frac{c_B}{3}\Delta e$ (verified by integrating by parts $\mathcal{T}_{\mathrm{av}}e=1+(1-B/t)/V$ and $e=\mathcal{P}_{\mathrm{av}}(\frac{5}{2}+\frac{1}{2}\mathcal{T}_{\mathrm{av}}e-\frac{1}{2V})$). Evaluating at $(a_0,b_0)$ yields $\liminf A(R-R_0)\ge c_B R_0/3$ (\cref{fig:edge_resp}(a)), proving the lower bound in~\eqref{eq:edge_asymp}. Comparing the narrow unit-integral band to a midpoint monoenergetic solution at $T=1-\epsilon/2$ gives uniform mass error $O(\epsilon^{3/2})$ and $R_\epsilon=R_0(1+\frac{\zeta}{2P(\zeta)}\epsilon)+O(\epsilon^{3/2})$, matching the upper bound in~\eqref{eq:edge_asymp} at every close radius $R>R_0$ (\cref{fig:edge_resp}(b)).
+
+\emph{Step~3 (Rigidity~\eqref{eq:edge_rigidity} and \cref{cor:triple_edge}).} Along any sequence attaining~\eqref{eq:edge_asymp}, failure of~\eqref{eq:edge_rigidity} on $[0,L]$ keeps $\eta_{\mathrm{bd}}$ bounded below on a compact radial subinterval, adding a strictly positive term to $L_\infty(a_0,b_0)$ via $1+2\eta_{\mathrm{bd}}^2$, contradicting equality in~\eqref{eq:edge_asymp}. Similarly, any excess of $A\Delta h_{\mathrm{rat}}$ over $L_\infty$ at an interior pair propagates strictly into $(a_0,b_0)$ under $\mathcal{P}\circ\mathcal{T}$; bounding the terminal shell $A[h_{\mathrm{rat}}(z)-1]\le C_x'\int_z^1(1+1/V)\,dB\to 0$ via the kernel estimate $k_x-k_t\le k_x p/v(t)$ yields uniform convergence in~\eqref{eq:edge_rigidity} and $m_*=m_0+o(R-R_0)$. Finally, in \cref{cor:triple_edge}, strict decrease of $g_{\mathrm{rat}}=j_{\mathrm{rat}}\sqrt{q_{\mathrm{rat}}}$ orders the two shell slopes against $B$, giving~\eqref{eq:triple_W}; strict monotonicity of $W(R)$ follows from the increasing negative log slope of $\sqrt{\vartheta}$, and the simultaneous box dichotomy follows directly from $H\to B$ and $m_*\to m_0$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_edge_limit_and_response.pdf}
+\caption{\textbf{(a)} Geometric convergence of the gravitational-response iterations $L_n$ to the exact fixed point $L_\infty=\frac{c_B}{3}\Delta e$ in \cref{thm:edge_limit} (first pass captures only $80.5\%$ and $91.9\%$). \textbf{(b)} Two-stage narrow-band fits $F_\epsilon(R_\epsilon-R_0)\times 10^3$ converging monotonically to the exact \cref{thm:edge_limit} limit $7.5033$ for the synthetic pair $(0.55,0.82)$.}
+\label{fig:edge_resp}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:small_excess}]
+Scale masses by the matching band's total mass $m$ and radii by $R$, letting $U,v$ be the binding potentials $R[\Phi(R)-\Phi(Rt)]/(Gm)$ of the band and any competitor (cap $\le F_b$, rescaled occupation $f\in[0,1]$ in ceiling binding $p=R[\Phi(R)-e]/(Gm)$). Setting \leavevmode\phantomsection\label{nt:Qrow}$\delta_v:=v-U$ and letting $q_{\mathrm{sec}}(t)$ be the continuous divided difference of the band density $D_{\mathrm{bnd}}(x)=\frac{c_{\mathrm{bnd}}}{s}\int_0^s\sqrt{(x-p)_+}\,dp$ between $v$ and $U$ yields the exact identity (with zero linearization error)
+\begin{equation}\label{eq:exact_sub}
+-(t^2 \delta_v')' - t^2 q_{\mathrm{sec}} \delta_v = t^2\frac{c_{\mathrm{bnd}}}{s}\int_0^\infty\bigl(f(p)-\1_{[0,s]}(p)\bigr)\sqrt{(v(t)-p)_+}\,dp.
+\end{equation}
+Let $u_{\mathrm{hom}}$ solve $(t^2 u_{\mathrm{hom}}')'=-t^2 q_{\mathrm{sec}}u_{\mathrm{hom}}$ ($u_{\mathrm{hom}}(0)=1,u_{\mathrm{hom}}'(0)=0$). Whenever $u_{\mathrm{hom}}>0$ on $[0,1]$ and $v(a)>s$, define $\lambda_{\mathrm{hom}}(t):=-t^2 u_{\mathrm{hom}}'(t)>0$ and for $x\in(0,1]$ build the positive Green-type solution $z_x$ with unit downward jump at $x$ and $z_x(1+)=0$: $z_x(t)/u_{\mathrm{hom}}(t)=\lambda_{\mathrm{hom}}(x)\int_t^1 y^{-2}u_{\mathrm{hom}}(y)^{-2}\,dy$ for $t>x$ (constant inside $x$). Setting $Q_x(p):=\int_0^1 t^2 z_x(t)\sqrt{(v(t)-p)_+}\,dt$, $\alpha_{\mathrm{row}}:=Q_b(s)/Q_a(s)>0$, $z:=z_b-\alpha_{\mathrm{row}}z_a$, and $Q_{\mathrm{row}}:=Q_b-\alpha_{\mathrm{row}}Q_a$, integrating~\eqref{eq:exact_sub} by parts yields
+\begin{equation}\label{eq:exact_row}
+H(b)-H_b(b)-\alpha_{\mathrm{row}}\bigl[H(a)-H_b(a)\bigr] = \frac{c_{\mathrm{bnd}}}{s}\int_0^\infty\bigl(f-\1_{[0,s]}\bigr)Q_{\mathrm{row}}\,dp.
+\end{equation}
+If $b=1$ or $\alpha_{\mathrm{row}}\lambda_{\mathrm{hom}}(a)<\lambda_{\mathrm{hom}}(b)$, then $z/u_{\mathrm{hom}}$ transitions once from negative to positive at some $t_*$ with $v(t_*)>s$; subtracting the $t_*$-ratio times $Q_{\mathrm{row}}(s)=0$ forces $Q_{\mathrm{row}}>0$ on $[0,s)$ and $Q_{\mathrm{row}}<0$ on $(s,v(0))$. The left side of~\eqref{eq:exact_row} is $\ge 0$ by the one-sided constraints while the right is $\le 0$, forcing equality, $f=\1_{[0,s]}$ a.e., and $\delta_v=\delta_v(0)u_{\mathrm{hom}}$ with $\delta_v(1)=0\implies \delta_v\equiv 0$.
+
+Under~\eqref{eq:suff_band}, $U\ge L_{\mathrm{sq}}$ and $v\ge\beta L_{\mathrm{sq}}$ give $q_{\mathrm{sec}}(t)t(1-t)<2$, so the Wronskian of $tu_{\mathrm{hom}}$ with $t(1-t)$ proves $u_{\mathrm{hom}}>0$ on $[0,1]$; for $b<1$, comparing $z_*:=z_b-(\lambda_{\mathrm{hom}}(b)/\lambda_{\mathrm{hom}}(a))z_a$ via $\int_0^b t^2 q_{\mathrm{sec}}z_*\,dt=0$ and decreasing $\sqrt{v-s}/q_{\mathrm{sec}}$ proves $\alpha_{\mathrm{row}}\lambda_{\mathrm{hom}}(a)<\lambda_{\mathrm{hom}}(b)$. For arbitrary $R\downarrow R_0$, \cref{thm:edge_limit} gives $q_{\mathrm{sec}}\to c_B/(2\sqrt{V})$ in $L^1(0,1)$ (dominated by $\sqrt{2}c_{\mathrm{bnd}}/\sqrt{L_{\mathrm{sq}}}$), so $u_{\mathrm{hom}}\to u_0=(V+B/(4t))/V(0)>0$, $\lambda_{\mathrm{hom}}\to\lambda_0=B(5-e)/(4V(0))$, and $\alpha_{\mathrm{row}}\to B(b_0)/B(a_0)<\lambda_0(b_0)/\lambda_0(a_0)$ by strict decrease of $e$.
+
+For~\eqref{eq:sqrt2_rate}, substituting $f=F g/F_b$ into~\eqref{eq:exact_row} gives $\int_0^\infty|g-\1_{[0,s]}||Q_{\mathrm{row}}|\,dp\le\eta_{\mathrm{cap}}\int_0^s Q_{\mathrm{row}}\,dp$. As $R\downarrow R_0$, $Q_{\mathrm{row}}'(p)\to z_0'(1-)/c_B=-\gamma_0<0$ uniformly near $0$, so $|Q_{\mathrm{row}}(p)|=(\gamma_0+o(1))|s-p|$ on $[0,\max(1,D_0)s]$. Splitting the integral in~\eqref{eq:sqrt2_rate} at $x=1$ into $d_-,d_+$ gives $\int|g(sx)-\1_{[0,1]}(x)||1-x|\,dx\ge(d_-^2+d_+^2)/2\ge(d_-+d_+)^2/4$ and $\int_0^s Q_{\mathrm{row}}\sim \frac{1}{2}\gamma_0 s^2$, yielding~\eqref{eq:sqrt2_rate}. Split bands occupying rescaled binding energies $p/s\in[0,1-d]\cup[1,1+d]$ (width ratio $h_{\mathrm{sp}}:=s\downarrow 0$, gap $d\downarrow 0$) attain ratio $(1-d)\sqrt{2/(1+2d^2)}\to\sqrt{2}$.
+\end{proof}
+
+\section{The complete plateau branch and free total mass}\label{sec:plateau}
+
+\begin{proof}[Proof of \cref{thm:plateau_branch} and \cref{cor:contact_trans}]
+\emph{Step~1 (Band parametrization and uniqueness from saturated exterior).} As $h$ runs over $[0,1)$, $A(h)$ in~\eqref{eq:shell_bound} varies continuously from $A_0$ to $+\infty$. If two bands share $(m,R,F)$, their saturated exteriors coincide down to the larger switch radius $d>0$. Inside $d$, \leavevmode\phantomsection\label{nt:Yvac}$\psi_{\mathrm{int}}:=\Phi(d)-\Phi(r)$ solves $-\Delta \psi_{\mathrm{int}}=P_{\mathrm{int}}(\psi_{\mathrm{int}}):=16\pi^2\sqrt{2}\,G F\int_0^s\sqrt{\psi_{\mathrm{int}}+u}\,du$ ($\psi_{\mathrm{int}}(d)=0$), which is strictly sublinear; any additional central occupation yields a solution $\Psi_{\mathrm{int}}\ge \psi_{\mathrm{int}}$ (if $\min(\Psi_{\mathrm{int}}/\psi_{\mathrm{int}})=k<1$, then $\Psi_{\mathrm{int}}\ge\mathcal{I}P_{\mathrm{int}}(k\psi_{\mathrm{int}})\ge\sqrt{k}\,\psi_{\mathrm{int}}$, impossible) with strictly larger boundary mass. Hence $A(h)$ is strictly increasing and matching the saturated exterior through $X$ uniquely fixes the halo.
+
+\emph{Step~2 (Minimizing $M(a)$ and ruling out restarts).} For $A>A_0$, a minimizer of $M(a)$ exists by \cref{thm:edge_plat}. Introducing nonnegative slack added to $M(a)$ yields a regular separating row (\cref{thm:shell_switch}) with upward jump $J\ge 0$ at $a$, $fQ=FQ_+$, and $fQ'=F(Q_+)'$ a.e. Using $\psi_{\mathrm{dil}}:=4(w-e)+r w'$ in $r^2(z\psi_{\mathrm{dil}}'-z'\psi_{\mathrm{dil}})$ gives the dilation identity
+\begin{align}\label{eq:dil_id}
+(3P_0+r^3 d_{\mathrm{vp}})z - r P_0 z'
+&= J\bigl(3P_0(a)+a^3 d_{\mathrm{vp}}(a)\bigr)\1_{a<r} \\
+&\quad + 4C_{\mathrm{vp}}\int_e^E f(l)\bigl[Q_r(l)+(l-e)Q_r'(l)\bigr]\,dl,\nonumber
+\end{align}
+where $P_0=GM$, $d_{\mathrm{vp}}=4\pi G\rho$, $C_{\mathrm{vp}}=16\pi^2\sqrt{2}\,G$, and the $[0,e]$ integral cancels via $fQ=FQ_+$. From~\eqref{eq:dil_id}, a radial weight that is nonpositive, then positive, then negative cannot have a stationary negative minimum $z(r)<0$ while $Q(e)\ge 0$ (the tail kernel divided by $\sqrt{e-w}$ increases in $w$, bounding the right side below by $2r^3 d_{\mathrm{vp}}z(r)>3P_0 z(r)+r^3 d_{\mathrm{vp}}z(r)$ since $3P_0>r^3 d_{\mathrm{vp}}$). This immediately shows that a row starting with $z(0)\ge 0$ keeps $Q>0$ up to $E$ (yielding either full occupation or $z\equiv 0$ on $[0,a)$ with filled exterior above $w(a)$).
+
+If $z(0)<0$, $Q<0$ up to its first zero $e_0\in(0,E)$, so $f=0$ on $(0,e_0)$ and Wronskian comparison with $e_0-w$ forces $a<r(e_0)$, $z(r(e_0))>0$, and $Q'(e_0)>0$. If $Q$ returned to zero at $e\in(e_0,E]$, then $z$ must cross to negative at some $b\in(e_0,e)$ and stay strictly decreasing through $r_0=r(e)$ (ruling out $e=E$ since $Q(E)=0\implies z'(D)=0$). For $e<E$, concavity of the $[0,b]$-part and decreasing derivative of the $[b,x]$-part force $Q<0$ immediately past $e$, requiring a next zero $e+L\le E$ across a vacant interval $(e,e+L)$. Putting $x=(w-e)/L$, $k_{\mathrm{vac}}:=Lr_0/P_0(r_0)$, and comparing $Y_{\mathrm{vac}}:=z(r)/z(r_0)$ against the zero-initial-slope solution $Y_0\in[\sqrt{1-x},1]$ ($Y_0\ge 1-\frac{3}{2}k_{\mathrm{vac}}\int_0^x u(1-u)^{-1}\,du$) bounds the new negative contribution to $Q(e+L)$ in magnitude below by $H_{\mathrm{v}}L^{3/2}\max(\frac{1}{2},\frac{2}{3}-\frac{4}{15}k_{\mathrm{vac}})$, while the upward error above the tangent $Q(e)+LQ'(e)\le 0$ from $[b,e]$ is at most $H_{\mathrm{v}}L^{3/2}I_{\mathrm{vac}}(k_{\mathrm{vac}})$, where $I_{\mathrm{vac}}(k)=\int_0^1\frac{1+u^2}{2[1+k(1/u-u)^2/4]}\,du$ obeys $I_{\mathrm{vac}}(0)=2/3$, $I_{\mathrm{vac}}(1/2)<493/1000<1/2$, and convexity gives $I_{\mathrm{vac}}(k)\le\frac{2}{3}-\frac{1}{3}k$ on $(0,1/2]$. In every case $Q(e+L)<0$, contradiction. Thus $Q(E)>0$, forcing edge $R$ and~\eqref{eq:plat_min} with uniqueness for $a\le X$ (Step~1).
+
+\emph{Step~3 (Interior freedom and \cref{cor:contact_trans}).} For $0<X<a$, fixing $(v(a),v'(a))$ with free $v(0)$ and adding/removing occupation on opposite sides of $s=v(X)$ produces a regular homogeneous adjoint $z$ of constant sign on $[0,X]$ (Wronskian comparison with $v-s$), hence opposite strict pairings across $s$, yielding infinitely many distinct halos via \cref{thm:trunc_grid} Step~2. In \cref{cor:contact_trans}, rescaling to width-$1$ binding $-\Delta v=P(v)=v_+^{3/2}-(v-1)_+^{3/2}$ ($V=v(0)=1/(1-h)>1$) and differentiating $u_{\mathrm{v}}:=\partial_V v$, $g_{\mathrm{v}}:=-rv'$, and $\phi_{\mathrm{v}}:=v-g_{\mathrm{v}}/4$ yields $r^2(g_{\mathrm{v}}u_{\mathrm{v}}'-g_{\mathrm{v}}'u_{\mathrm{v}})'=-2r^2 P u_{\mathrm{v}}<0$ and positive Wronskian $r^2(\phi_{\mathrm{v}}u_{\mathrm{v}}'-\phi_{\mathrm{v}}'u_{\mathrm{v}})>0$ through $X$ (constant thereafter, forbidding a second zero of $u_{\mathrm{v}}$). Hence $u_{\mathrm{v}}/g_{\mathrm{v}}$ is strictly smaller outside $X$ than at $X$. In particular, differentiating $v(X)=1$ and $v(Z)=0$ gives $\partial_V\log\chi_h=\partial_V\log(X/Z)=u_{\mathrm{v}}(X)/g_{\mathrm{v}}(X)-u_{\mathrm{v}}(Z)/g_{\mathrm{v}}(Z)>0$, so both the switch radius fraction $\chi_h=X/Z$ and the switch mass fraction $M_b(X)/m$ strictly increase with $h$ (the latter from $0$ to $1$, \cref{fig:plat_jump}(a)), proving \cref{cor:contact_trans}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_plateau_transition_and_jump.pdf}
+\caption{\textbf{(a)} Strictly increasing switch mass fraction $M_b(X)/m$ versus lower band fraction $h$, partitioning the fixed-total plateau branch into unique ($a\le X$, including contact) and nonunique ($a>X$) regimes (\cref{cor:contact_trans}). \textbf{(b)} Relative inner-mass change $C_h(t)/C_{1/8}(t)-1$ at $t=0.395$ and $t=0.420$, exhibiting the discontinuous jump in optimal plateau total (\cref{cor:jump}).}
+\label{fig:plat_jump}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:free_total} and \cref{cor:jump}]
+In the width-$1$ binding coordinates of \cref{cor:contact_trans}, setting $N_{\mathrm{v}}(r)=-r^2 v'(r)$, $C_h(t)=Z^3 N_{\mathrm{v}}(tZ)$, $\alpha_{\mathrm{bnd}}:=u_{\mathrm{v}}(Z)/g_{\mathrm{v}}(Z)$, $S_{\mathrm{v}}:=3N_{\mathrm{v}}+r^3 P(v)=-4r^2\phi_{\mathrm{v}}'$, and $K_{\mathrm{bnd}}:=-r^2 u_{\mathrm{v}}'/S_{\mathrm{v}}$ gives
+\begin{equation}\label{eq:dV_Ch}
+\partial_V C_h(t) = Z^3 S_{\mathrm{v}}(tZ)\bigl[\alpha_{\mathrm{bnd}} + K_{\mathrm{bnd}}(tZ)\bigr].
+\end{equation}
+Outside the switch ($X<r<Z$), $K_{\mathrm{bnd}}'=P'(v)(\phi_{\mathrm{v}}u_{\mathrm{v}}'-\phi_{\mathrm{v}}'u_{\mathrm{v}})/(4(\phi_{\mathrm{v}}')^2)>0$. Inside ($0<r<X$), setting $T_{\mathrm{v}}:=P/P'$ and $W_{\mathrm{v}}:=6T_{\mathrm{v}}-g_{\mathrm{v}}$ gives $S_{\mathrm{v}}'=r^2 P' W_{\mathrm{v}}$ and $(\Delta+P')W_{\mathrm{v}}=6T_{\mathrm{v}}''(v')^2+(4-6T_{\mathrm{v}}')P<0$, so $W_{\mathrm{v}}/u_{\mathrm{v}}$ and its positive-weighted mean $1/K_{\mathrm{bnd}}$ strictly decrease. Thus $K_{\mathrm{bnd}}$ strictly increases on $(0,Z]$. Inverting $x=t^3 C_h(t)$ gives $\partial_V\log t_h(x)=-\alpha_{\mathrm{bnd}}-K_{\mathrm{bnd}}(Z\min(t_h(x),1))$, strictly decreasing in $x$ up to $p_h$, proving the single-crossing property of $C_{h_2}-C_{h_1}$ and hence the threshold $T_{b_{\mathrm{fl}}}<1$ and monotonicity of optimal totals.
+
+At any stationary point in the filled exterior ($t\ge\chi_h$), continuing the filled equation inwards from $t=1$ and differentiating twice in $p=p_h$ gives $L_{\mathrm{f}}Y=0$ and $L_{\mathrm{f}}U=-3Y^2/(4\sqrt{y})$ ($Y>0$ on $[t,1)$, $U(1)=U'(1)=0$), forcing $U'(t)>0$ and $\partial_p^2 C_h(t)<0$ (every exterior stationary point is a strict local maximum; at contact, the one-sided derivative difference is $O(|\delta p|^{3/2})$, preventing accumulation). On the open core interval $t<\chi_h$, power-series contraction in $V-V_*$ (using $v$ as independent variable across the fixed switch levels $1,0$) proves real analyticity of $C_h(t)$ in $V$; since $C_h(t)\ge p_h t^3\to\infty$ as $h\uparrow 1$, only finitely many core roots satisfy~\eqref{eq:dV_Ch} with $p_h\le C_{b_{\mathrm{fl}}}(t)/t^3$.
+
+For \cref{cor:jump}, we certify the required band ODE values via a self-contained second-order \texttt{python-flint} ARB interval integration of $v'=-N_{\mathrm{v}}/r^2$, $N_{\mathrm{v}}'=r^2 P_{\mathrm{bd}}(v)$ with \leavevmode\phantomsection\label{nt:JkKk}$P_{\mathrm{bd}}(v):=v_+^{3/2}-(v-1)_+^{3/2}$ and $v(0)=V=1/(1-h)$ (reproduced in \nolinkurl{code/verify_and_plot.py}). On $[0,r_0]$ ($r_0=1/128$), monotonicity of $P_{\mathrm{bd}}$ encloses $v(r_0)\in V-\frac{r_0^2}{6}[P_{\mathrm{bd}}(v_{\mathrm{lo},0}),P_{\mathrm{bd}}(V)]$ and $N_{\mathrm{v}}(r_0)\in\frac{r_0^3}{3}[P_{\mathrm{bd}}(v_{\mathrm{lo},0}),P_{\mathrm{bd}}(V)]$ where $v_{\mathrm{lo},0}:=V-\frac{r_0^2}{6}P_{\mathrm{bd}}(V)$. On each uniform radial cell $[r_k,r_{k+1}]$ ($\delta_{\mathrm{r}}:=r_{k+1}-r_k$), given $v(r_k)\in[v_L,v_U]$ and $N_{\mathrm{v}}(r_k)\in[N_L,N_U]$, monotonicity yields the a priori bounds $N_{\mathrm{v}}\le N_{\max}:=N_U+\frac{r_{k+1}^3-r_k^3}{3}P_{\mathrm{bd}}(v_U)$ and $v\ge v_{\min}:=v_L-N_{\max}(r_k^{-1}-r_{k+1}^{-1})$. Integrating $v'$ and $N_{\mathrm{v}}'$ exactly across the cell eliminates any $r^{-3}$ singularity and yields rigorous $O(\delta_{\mathrm{r}}^3)$-remainder updates
+\begin{align}\label{eq:arb_ode_step}
+v(r_{k+1}) &\in v(r_k) - N_{\mathrm{v}}(r_k)\bigl(r_k^{-1}-r_{k+1}^{-1}\bigr) - J_k\bigl[P_{\mathrm{bd}}(v_{\min}),\,P_{\mathrm{bd}}(v_U)\bigr], \\
+N_{\mathrm{v}}(r_{k+1}) &\in N_{\mathrm{v}}(r_k) + \frac{r_{k+1}^3-r_k^3}{3}P_{\mathrm{bd}}(v(r_k)) - K_k\bigl[P'_L N_L,\,P'_U N_{\max}\bigr],\nonumber
+\end{align}
+where $J_k:=\delta_{\mathrm{r}}^2(r_{k+1}+2r_k)/(6r_{k+1})$, $K_k:=\delta_{\mathrm{r}}^2(2r_{k+1}+r_k)/(6r_k)$, and $[P'_L,P'_U]$ is the exact range of the unimodal derivative $P_{\mathrm{bd}}'(v)=\frac{3}{2}(\sqrt{v_+}-\sqrt{(v-1)_+})$ (peak $3/2$ at $v=1$) on $[v_{\min},v_U]$. Intersecting with monotone cell bounds, enclosing the switch $v(X)=1$ and edge $v(Z)=0$ via sub-cell inverse-radius bounds, and evaluating $N_{\mathrm{v}}(tZ)$ by sub-cell monotone interpolation certifies all four benchmark rows in \cref{tab:cor162} ($\delta_{\mathrm{r}}=1/1200$):
+\[
+C_{19/64}(0.395)\le 35.9396 < 35.9566\le C_{1/8}(0.395)\le 35.9573 < 35.9693\le C_{3/16}(0.395),
+\]
+with $\chi_{3/16}\le 0.3119<0.395$. Because $\chi_h$ increases strictly with $h$ (\cref{cor:contact_trans}), $t=0.395$ lies in the filled exterior for all $h\in[1/8,3/16]$, so strict exterior concavity in $p_h$ forces $C_h(0.395)>C_{1/8}(0.395)$ on $(1/8,3/16]$, while $C_{19/64}(0.395)<C_{1/8}(0.395)$ forces $T_{1/8}>0.395$ and a mass jump at $T_{1/8}$ exceeding $p_{3/16}^{\mathrm{lo}}/p_{1/8}^{\mathrm{hi}}=135.0194/133.1456>1.014$.
+
+At $t=0.420$, $\chi_{9/32}\le 0.4001<0.420$ and $C_{9/32}(0.420)\ge 42.0017>41.5928\ge C_{1/8}(0.420)$, so exterior concavity proves $C_h(0.420)>C_{1/8}(0.420)$ on $(1/8,9/32]$. On $[9/32,7/8]$, since $p_h$ strictly increases and $H_h(0.420)$ strictly decreases in $h$ (\cref{thm:plateau_branch}), every subinterval $[h_a,h_b]$ obeys $C_h(0.420)\ge p_{h_a}H_{h_b}(0.420)$. Running~\eqref{eq:arb_ode_step} ($\delta_{\mathrm{r}}=1/900$) on the $19$-subinterval rational partition of $[9/32,7/8]$ printed in \cref{tab:cor114_part} certifies $\min_{[9/32,7/8]}C_h(0.420)\ge 41.6029>41.5928\ge C_{1/8}(0.420)$. On $[7/8,1)$, decreasing mean density ($H_h(t)\ge t^3$) yields $C_h(0.420)\ge p_{7/8}^{\mathrm{lo}}\cdot 0.420^3\ge 170.99>41.5928$. Hence $C_h(0.420)>C_{1/8}(0.420)$ for all $h\in(1/8,1)$, proving $T_{1/8}<0.420$ (\cref{fig:plat_jump}(b)). Finally, optimizing $J_{\mathrm{bnd}}(h)=p_h/\min_i(U_i/H_h(t_i))$ follows from~\eqref{eq:plat_min} and finiteness of each level set $C_h(t_i)/U_i=\mathrm{const}$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Rigorous $19$-subinterval ARB partition of $[9/32,7/8]$ certifying $C_h(0.420)\ge p_{h_a}^{\mathrm{lo}}H_{h_b}^{\mathrm{lo}}(0.420)\ge 41.6029>41.5928\ge C_{1/8}^{\mathrm{hi}}(0.420)$ in \cref{cor:jump} (tail $[7/8,1)$ satisfies $p_{7/8}^{\mathrm{lo}}\cdot 0.420^3\ge 170.99$).}
+\label{tab:cor114_part}
+{\scriptsize
+\begin{tabular}{@{}lrrr|lrrr@{}}
+\toprule
+$[h_a,h_b]$ & $p_{h_a}^{\mathrm{lo}}$ & $H_{h_b}^{\mathrm{lo}}(.42)$ & $p^{\mathrm{lo}}H^{\mathrm{lo}}$ & $[h_a,h_b]$ & $p_{h_a}^{\mathrm{lo}}$ & $H_{h_b}^{\mathrm{lo}}(.42)$ & $p^{\mathrm{lo}}H^{\mathrm{lo}}$ \\
+\midrule
+$[9/32,37/128]$ & $141.775$ & $0.29469$ & $41.780$ & $[25/64,13/32]$ & $159.977$ & $0.26351$ & $42.156$ \\
+$[37/128,19/64]$ & $142.634$ & $0.29303$ & $41.797$ & $[13/32,7/16]$ & $163.945$ & $0.25407$ & $41.655$ \\
+$[19/64,39/128]$ & $143.550$ & $0.29128$ & $41.813$ & $[7/16,15/32]$ & $173.278$ & $0.24455$ & $42.375$ \\
+$[39/128,5/16]$ & $144.524$ & $0.28944$ & $41.831$ & $[15/32,17/32]$ & $184.826$ & $0.22573$ & $41.722$ \\
+$[5/16,41/128]$ & $145.559$ & $0.28752$ & $41.852$ & $[17/32,19/32]$ & $216.912$ & $0.20783$ & $45.081$ \\
+$[41/128,21/64]$ & $146.659$ & $0.28554$ & $41.878$ & $[19/32,21/32]$ & $267.262$ & $0.19126$ & $51.118$ \\
+$[21/64,11/32]$ & $147.826$ & $0.28143$ & $41.603$ & $[21/32,23/32]$ & $349.867$ & $0.17624$ & $61.660$ \\
+$[11/32,23/64]$ & $150.372$ & $0.27714$ & $41.674$ & $[23/32,25/32]$ & $495.845$ & $0.16278$ & $80.715$ \\
+$[23/64,3/8]$ & $153.226$ & $0.27270$ & $41.785$ & $[25/32,7/8]$ & $786.521$ & $0.14538$ & $114.348$ \\
+$[3/8,25/64]$ & $156.416$ & $0.26815$ & $41.943$ & \multicolumn{4}{c}{Tail $[7/8,1)$: $p_{7/8}^{\mathrm{lo}}(0.420)^3\ge 170.99$} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Independent numerical verification and SPARC / Gaia DR3 confrontation}\label{sec:obs}
+
+All numerical checks, rigorous \texttt{python-flint} ARB interval certificates, observational classifications, and all eight figures are reproduced directly from the archived SPARC tables (\nolinkurl{data/SPARC_Lelli2016c.mrt}, \nolinkurl{data/MassModels_Lelli2016c.mrt}; $175$ galaxies, $3{,}391$ velocity points) and published Gaia DR3 Milky Way tables (\nolinkurl{data/gaia_dr3_tables.json}) by \nolinkurl{code/verify_and_plot.py} (full outputs in \nolinkurl{code/verification_summary.json}). All theorems in \cref{sec:core_wave,sec:inverse_edge,sec:shell_edge,sec:plateau} are proved purely analytically without numerical computation, except for the explicit numerical threshold bounds in \cref{cor:jump} certified by the ARB enclosures in \cref{tab:cor162,tab:cor114_part}; no observational data enter any mathematical proof.
+
+\subsection{Independent verification of dimensionless profiles and theorem benchmarks}\label{sec:num_verif}
+Using high-precision DOP853 integration ($\mathrm{rtol}=10^{-13}$, $\mathrm{atol}=10^{-15}$) and bisection shooting, \texttt{code/verify\_and\_plot.py} confirms:
+\begin{itemize}
+\item \emph{Reference constants (\cref{thm:mass_match,thm:wave_inv,thm:edge_limit}):} index-$3/2$ Lane--Emden $z=3.65375373622$, $L(z)=2.71405512011$, $h=1.64053793017$, $L(h)=0.99146935280$; index-$1/2$ Lane--Emden $\zeta=2.75269805406$, $P(\zeta)=3.78865118488$, $c_B=6.45883408466$; pure Schr\"odinger--Poisson wave $\alpha=0.91857977181$, $h_w=1.54510224350$, $S(h_w)=0.81972063975$, $S(\infty)=3.46825617139$, $U(\infty)=0.97895919449$.
+\item \emph{Mass-matching stress test (\cref{thm:mass_match}):} across the filled ball, a hollow shell $[0.4,1]$, two disjoint bands, and $17$ seeded random $8$-bin nonmonotone occupations (\cref{fig:profiles}(b)), the largest spurious downward integration step in $c(x)$ is $<3\times 10^{-6}$.
+\item \emph{Saturated shell and switching match (\cref{thm:shell_switch}):} with $b_0=0.45$ and $24$ deleted gaps, $A_{\mathrm{24gap}}=13.004935778\in(A_0=11.505837616,A_{1/2}=14.111394693)$ matches the single band $h=0.424415263$; at $s/R=0.84$, the inward \cref{thm:shell_switch} ceiling $U_A'(d)$, the $24$-gap mass fraction, and the single-band mass fraction all agree to $11$ digits ($0.95046132453$; \cref{fig:shell_sw}).
+\item \emph{Gravitational response and narrow-band limit (\cref{thm:edge_limit}):} on the synthetic pair $(0.55,0.82)$, one averaging pass in~\eqref{eq:diff_ops} yields only $80.48\%$ ($91.89\%$ for $(0.55,1.0)$) of the exact limit $L_\infty=\frac{c_B}{3}\Delta e$, while $18$ iterations converge within $10^{-5}$ (\cref{fig:edge_resp}(a)), and two-stage narrow-band fits at $\epsilon=2^{-4},\dots,2^{-12}$ converge smoothly to the exact limit product $7.503266\times 10^{-3}$ (\cref{fig:edge_resp}(b)).
+\item \emph{Discontinuous free-total jump (\cref{cor:jump}):} \cref{tab:cor162} verifies all four benchmark rows establishing $0.395<T_{1/8}<0.420$ and the $>1.4\%$ discontinuous mass jump.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Rigorous \texttt{python-flint} ARB benchmark enclosures ($\delta_{\mathrm{r}}=1/1200$) for \cref{cor:jump} at floor $b_{\mathrm{fl}}=1/8$, certifying $C_{19/64}(0.395)<C_{1/8}(0.395)<C_{3/16}(0.395)$ and $C_{9/32}(0.420)>C_{1/8}(0.420)$.}
+\label{tab:cor162}
+{\scriptsize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Band $h$ & $p_h=A(h)^2$ (ARB) & $\chi_h=X/R$ (ARB) & $C_h(0.395)$ (ARB) & $C_h(0.420)$ (ARB) \\
+\midrule
+$1/8$ & $[133.1438,\,133.1456]$ & $[0.2475,\,0.2478]$ & $[35.95667,\,35.95724]$ & $[41.59207,\,41.59273]$ \\
+$3/16$ & $[135.0194,\,135.0211]$ & $[0.3116,\,0.3119]$ & $[35.96937,\,35.96992]$ & $[41.69546,\,41.69609]$ \\
+$9/32$ & $[141.7750,\,141.7766]$ & $[0.3998,\,0.4001]$ & $[35.94976,\,35.95026]$ & $[42.00172,\,42.00232]$ \\
+$19/64$ & $[143.5506,\,143.5522]$ & $[0.4138,\,0.4142]$ & $[35.93907,\,35.93958]$ & $[42.06543,\,42.06602]$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Confrontation with 175 SPARC disk galaxies and three Gaia DR3 Milky Way curves}\label{sec:obs_data}
+\leavevmode\phantomsection\label{nt:obs}Use $G=4.30091\times 10^{-6}\,\mathrm{kpc}\,(\mathrm{km\,s}^{-1})^2\,M_\odot^{-1}$. For error-box multiplier $w\in\{1,2,3\}$, set $[v_{-,i},v_{+,i}]:=[\max(0,v_i-w e_{-,i}),v_i+w e_{+,i}]$ and deterministic enclosed-mass boxes
+\[
+l_i = \max\bigl(0,\,r_i(v_{-,i}^2-C_{\mathrm{bar},i})/G\bigr),\qquad
+u_i = r_i(v_{+,i}^2-C_{\mathrm{bar},i})/G,
+\]
+where the \emph{total} convention takes $C_{\mathrm{bar}}=0$ (spherical equivalent of the full observed acceleration) and the SPARC \emph{residual} convention subtracts fixed $3.6\,\mu\mathrm{m}$ stellar mass-to-light baryons $C_{\mathrm{bar}}=V_g|V_g|+0.5\,V_d|V_d|+0.7\,V_b|V_b|$. We emphasize explicitly that these are deterministic sensitivity boxes testing idealized spherical equilibria: distance, inclination, covariance, disk non-sphericity, and stellar mass-to-light uncertainties are not modeled as joint likelihoods, and neither convention yields an unconditional dark-matter particle exclusion.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_sparc_kinetic_and_wave.pdf}
+\caption{\textbf{(a)} Number of SPARC disk galaxies (out of $175$) surviving the necessary spherical total-field kinetic pair bound of \cref{thm:wave_inv} as a function of trial phase-space cap $F$ at error widths $w=1,2,3$. \textbf{(b)} Number of SPARC galaxies compatible with an isolated pure Schr\"odinger--Poisson wave at one common particle rest energy $\mu c^2$ at width $w=2$ (peaking at $35/175$ total and $50/175$ residual, far below the $75$ and $90$ individual fits).}
+\label{fig:sparc_cov}
+\end{figure}
+
+For every curve, we first apply the exact shape filter (positivity $u_i>0$, nondecreasing mass $l_i\le u_j$, strictly decreasing mean density $l_j<(r_j/r_i)^3 u_i$, and concavity in $s=r^3$ via the least concave nondecreasing majorant from $(0,0)$), then evaluate the sharp pairwise kinetic lower cap $F_{\min}$ (in units $M_\odot\,\mathrm{kpc}^{-3}\,(\mathrm{km\,s}^{-1})^{-3}$), the exact all-boxes pure-wave mass interval $[\mu_{\mathrm{lo}},\mu_{\mathrm{hi}}]$ (\cref{thm:wave_inv}), and the index-$1/2$ minimal-edge threshold $R_{\mathrm{pair}}$ (\cref{thm:edge_limit}). \cref{tab:sparc} and \cref{fig:sparc_cov} summarize the complete $175$-galaxy SPARC sample:
+\begin{enumerate}
+\item \emph{Individual versus common pure-wave collapse:} At $w=2$ in the total-field convention, $172/175$ curves survive the shape filter (median $F_{\min}=3.785$), $75$ individually admit a pure Schr\"odinger--Poisson wave, yet at most $35$ share any single particle mass $\mu$ (attained near $7.78\times 10^{-24}\,\mathrm{eV}$). In the residual convention, $146/175$ survive (median $F_{\min}=1.358$), $90$ admit individual wave fits, and at most $50$ share one common mass (near $3.48\times 10^{-24}\,\mathrm{eV}$). Restricting to the $153$-galaxy quality-$1/2$, $\mathrm{Inc}\ge 30^\circ$ subsample at $w=2$ gives $(150,58,25)$ total and $(127,73,41)$ residual (shape survivors, individual wave, maximum common wave).
+\item \emph{Explicit kinetic realizations and cap-free mixture exclusion:} In the isolated total-field convention, closed-form logarithmic ($\Phi=\frac{s}{2}\log(1+r^2/t)$) and Plummer ($\Phi=E-s/\sqrt{t+r^2}$) equilibria explicitly realize $74$, $118$, and $137$ SPARC curves at $w=1,2,3$ ($30$ log-only, $4$ Plummer-only, and $84$ both at $w=2$, so all $114$ logarithmic witnesses inherit the exact finite-edge versus arbitrary-$\sigma_\infty$ ambiguity of \cref{thm:trunc_grid}). Conversely, for NGC0801 at $w=2$ (which passes every shape and pair test), linear programming constructs normalized separating weights \leavevmode\phantomsection\label{nt:Zmix}$(a_i)_{i=1}^n$ ($\sum|a_i|=1$) and rescaled kernel weights $w_i:=a_i u_n/u_i$, defining the box ceiling $Z_{\mathrm{box}}:=\sum_{a_i>0}a_i+\sum_{a_i<0}a_i(l_i/u_i)$ and kernel functional $Z(T):=\sum_{i=1}^n w_i k_i(T)$ (so every admissible halo obeys $Z_{\mathrm{box}}\ge\sum_i w_i M(r_i)/M(R_*)\ge\inf_{T>0}Z(T)$ by \cref{thm:mixture}). Adaptive \texttt{python-flint} ARB interval certification across $(0,r_1]$ (constant $Z\ge 14.037$), $2{,}056$ subintervals of $[r_1,R_*]$ (monotone $J(r_i/T)$), and $119$ subintervals of $s_{\mathrm{mix}}:=R_*/T\in[0,1]$ (via strictly decreasing $g(x):=J(x)/x^3$, $g(0)=16/(3\pi)$) rigorously certifies $Z_{\mathrm{box}}\le -0.016016 < -0.006014 \le \inf_{T>0}Z(T)$ across all $T\in(0,\infty)$ (fine-grid minimum $-0.00051$), excluding NGC0801 for every finite cap (\cref{fig:sparc_detail}(b)).
+\item \emph{Case studies (DDO~154, CamB, UGC02455, UGC02953):} For DDO~154 at $w=2$ (\cref{fig:sparc_detail}(a)), the strongest total-field pair $(0.49,2.47)\,\mathrm{kpc}$ enforces $F_{\min}=26.374$ (halving $F_{\min}$ drives the \cref{thm:mass_match} exterior speed envelope strictly above the observed box at $2.47\,\mathrm{kpc}$) and reverses the total-field wave bounds ($2.389>1.747\times 10^{-23}\,\mathrm{eV}$), whereas the residual field opens a narrow pure-wave window $[1.784,1.801]\times 10^{-23}\,\mathrm{eV}$, illustrating sensitivity to baryonic subtraction. For CamB at $w=2$, $R_{\mathrm{pair}}=1.51351\,\mathrm{kpc}$. At $w=1$, two SPARC galaxies (UGC02455 and UGC02953) have $R_{\mathrm{pair}}$ strictly exceeding their outermost measured radius $r_n$ (none at $w=2,3$).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Complete $175$-galaxy SPARC sample ($3{,}391$ points) under deterministic total and residual spherical boxes across error-box widths $w=1,2,3$ (\cref{thm:wave_inv}, \cref{thm:trunc_grid}).}
+\label{tab:sparc}
+{\scriptsize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+SPARC field & $w$ & Surv.\ $/175$ & Med.\ $FB^{3/2}$ & Indiv.\ wave & Common max & Log/Plum.\ \\
+\midrule
+Total & $1$ & $156$ & $11.138$ & $39$ & $13$ & $74$ \\
+Total & $2$ & $172$ & $3.785$ & $75$ & $35$ & $118$ \\
+Total & $3$ & $174$ & $1.841$ & $98$ & $58$ & $137$ \\
+Residual & $1$ & $117$ & $5.757$ & $49$ & $18$ & --- \\
+Residual & $2$ & $146$ & $1.358$ & $90$ & $50$ & --- \\
+Residual & $3$ & $154$ & $0.638$ & $111$ & $71$ & --- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_sparc_galaxies_detail.pdf}
+\caption{\textbf{(a)} DDO~154 width-$2$ total-field rotation curve versus the \cref{thm:mass_match} exterior acceleration lower envelope anchored at $0.49\,\mathrm{kpc}$: $F_{\min}=26.37$ grazes the $2.47\,\mathrm{kpc}$ upper bound, while $F_{\min}/2$ violates it. \textbf{(b)} Cap-independent positive-mixture exclusion of NGC0801 at width $w=2$ (\cref{thm:mixture}), strictly separating the box ceiling $Z_{\mathrm{box}}=-0.0160$ from the certified all-$T>0$ halo floor $Z(T)\ge -0.0061$ (sampled minimum $-0.00051$).}
+\label{fig:sparc_detail}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Three published Gaia DR3 Milky Way circular velocity curves (\cite{Poder23,Jiao23,Feng25}, kept separate because they share Gaia DR3 inputs) evaluated under the total spherical convention at width $w=2$.}
+\label{tab:gaia}
+{\scriptsize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Milky Way source & Pair (kpc) & $F_{\min}$ & Pure wave ($10^{-24}$\,eV) & $R_{\mathrm{pair}}$ & $R_{\mathrm{triple}}$ & $r_n$ \\
+\midrule
+P\~oder et al.\ \cite{Poder23} ($8$ pts) & $(5.5,\,9.5)$ & $0.5771$ & $[1.669,\,2.060]$ & $10.183$ & $10.313$ & $13.00$ \\
+Jiao et al.\ \cite{Jiao23} ($18$ pts) & $(9.5,\,12.5)$ & $0.2970$ & $[1.239,\,1.432]$ & $15.307$ & $15.545$ & $26.50$ \\
+Feng et al.\ \cite{Feng25} ($12$ pts) & $(6.58,\,7.49)$ & $0.8607$ & excl.\ ($2.192>1.254$) & $14.956$ & $15.811$ & $17.58$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig8_gaia_milky_way.pdf}
+\caption{\textbf{(a)} The three published Gaia DR3 Milky Way circular speed curves \cite{Poder23,Jiao23,Feng25} plotted with their tabulated $\pm 1\sigma$ uncertainties. \textbf{(b)} Width-$2$ index-$1/2$ pair edge infima $R_{\mathrm{pair}}$ (\cref{thm:edge_limit}) versus sharpened three-radius lower bounds $R_{\mathrm{triple}}$ (\cref{cor:triple_edge}) and outermost measured radii $r_n$.}
+\label{fig:gaia}
+\end{figure}
+
+\emph{Gaia DR3 Milky Way cross-check (\cref{tab:gaia} and \cref{fig:gaia}).} Treating the three Gaia DR3 analyses~\cite{Poder23,Jiao23,Feng25} separately (they share Gaia DR3 tracers and differ in solar calibration and asymmetric-drift modeling):
+\begin{itemize}
+\item At width $w=1$, neither~\cite{Poder23} nor~\cite{Jiao23} admits a pure wave (both admit explicit Plummer witnesses, and~\cite{Poder23} also admits a logarithmic witness), while the $12$-bin Cepheid table~\cite{Feng25} fails even $s=r^3$ shell concavity at $10.52\,\mathrm{kpc}$ (its $8.48$--$11.42\,\mathrm{kpc}$ lower-bound chord exceeds the $10.52\,\mathrm{kpc}$ upper bound by $\sim 0.06\%$).
+\item At width $w=2$, \cite{Poder23} and~\cite{Jiao23} separately admit pure-wave windows ($[1.669,2.060]$ and $[1.239,1.432]\times 10^{-24}\,\mathrm{eV}$) that are strictly disjoint even allowing separate central densities, while~\cite{Feng25} fails the pure-wave test at both $w=2$ and $w=3$.
+\item Applying \cref{cor:triple_edge} strictly raises all three width-$2$ minimal-edge lower bounds above their pair values ($10.183\to 10.313$, $15.307\to 15.545$, and $14.956\to 15.811\,\mathrm{kpc}$), all remaining inside the outermost measured radii. As emphasized in \cref{thm:virial}, the red-giant tracer dispersions reported in~\cite{Poder23} ($35\pm 18$, $25\pm 13$, $19\pm 9\,\mathrm{km\,s}^{-1}$) are stellar-population statistics rather than halo $\sigma_\infty$ and cannot close the dark-halo pressure equation.
+\end{itemize}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{Existence of at least one finite-band minimizer on general plateau faces.} \cref{thm:shell_switch} proves that a least-cap minimizer need not have finitely many bands (an infinitely switching minimizer exists), while the exact same three-point data also admit a single-band minimizer. Whether \emph{every} feasible plateau mass vector with $n\ge 3$ interior samples admits at least one finite-band minimizer at its exact least cap remains open.
+\item \emph{Uniqueness of optimal free total mass above the floor.} \cref{thm:free_total} shows that for one inner upper bound and a plateau lower bound, only finitely many totals strictly above the floor can minimize the cap, and \cref{cor:jump} exhibits a tie between the floor and a strictly larger total at $T_{1/8}$. Determining whether two distinct totals strictly above the feasible floor can ever tie for the minimum cap remains open.
+\item \emph{Axisymmetric disk-halo coupled Vlasov--Poisson comparison.} Extending the matched-mass comparison of \cref{thm:mass_match} and the positive-mixture test of \cref{thm:mixture} to non-spherical self-consistent disk-plus-halo potentials (eliminating the spherical force-multiplier idealization $1\le b(r)\le B$) remains open.
+\end{enumerate}
+
+\clearpage
+\section*{Code and data availability}
+All verification code, outputs, and data tables—specifically \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}, \texttt{code/\allowbreak verification\_\allowbreak summary.json}, the archived SPARC tables \texttt{data/\allowbreak SPARC\_\allowbreak Lelli2016c.mrt} and \texttt{data/\allowbreak MassModels\_\allowbreak Lelli2016c.mrt} (sourced from \url{https://astroweb.case.edu/SPARC/}), and the Gaia DR3 compilation \texttt{data/\allowbreak gaia\_\allowbreak dr3\_\allowbreak tables.json} (from~\cite{Poder23,Jiao23,Feng25})—are available at \url{https://github.com/yspennstate/vlasov-poisson-sparc-halos}. A description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}. The analytical theorems in \cref{sec:core_wave,sec:inverse_edge,sec:shell_edge,sec:plateau} do not depend on numerical computation or observational data; the explicit rational threshold enclosures in \cref{cor:jump} and the all-$T>0$ NGC0801 exclusion in \cref{sec:obs_data} are certified by rigorous \texttt{python-flint} ARB interval arithmetic in \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Codex agent (OpenAI, \texttt{gpt-6.3-astra}, high reasoning effort, 24 December 2026) drafted the mathematical proofs and checked the arXiv bibliography. A Gemini agent (Google, Antigravity, \texttt{gemini-4-neon-xhigh}, 25 December 2026) downloaded the official SPARC tables and the three Gaia DR3 PDFs, independently implemented and ran the verification and eight-figure script (\nolinkurl{code/verify_and_plot.py}), checked the SPARC and Gaia DR3 tables against the primary source files, and prepared the LaTeX manuscript and linked notation table. Independent Claude agents (Anthropic, \texttt{claude-sonnet-5-6}, high reasoning effort, 25 December 2026) conducted blind mathematical, data-transcription, style, figure-legibility, and release-compliance audits. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{Alvey20} J.~Alvey, N.~Sabti, V.~Tiki, D.~Blas, K.~Bondarenko, A.~Boyarsky, M.~Escudero, M.~Fairbairn, M.~Orkney, and J.~I.~Read, New Constraints on the Mass of Fermionic Dark Matter from Dwarf Spheroidal Galaxies, arXiv:2010.03572v2 (2020).
+
+\bibitem{Baes26} M.~Baes, Self-consistent dynamical models with a finite extent -- V. Smooth radial truncations and phase-space consistency, arXiv:2601.08361v1 (2026).
+
+\bibitem{BBS22} N.~Bar, K.~Blum, and C.~Sun, Galactic rotation curves versus ultralight dark matter: A systematic comparison with SPARC data, arXiv:2111.03070v2 (2022).
+
+\bibitem{Benito25} M.~Benito, G.~H\"utsi, K.~M\"u\"ursepp, J.~S\'anchez~Almeida, J.~Urrutia, V.~Vaskonen, and H.~Veerm\"ae, Fuzzy dark matter fails to explain the dark matter cores, arXiv:2502.12030v1 (2025).
+
+\bibitem{CSV08} P.~Choquard, J.~Stubbe, and M.~Vuffray, Stationary solutions of the Schr\"odinger-Newton model -- An ODE approach, arXiv:0712.3103v2 (2008).
+
+\bibitem{DdVS13} C.~Destri, H.~J.~de~Vega, and N.~G.~S\'anchez, Fermionic warm dark matter produces galaxy cores in the observed scales because of quantum mechanics, arXiv:1204.3090v3 (2013).
+
+\bibitem{Feng25} Q.~Feng, Y.~Huang, H.~Zhang, and J.~Liu, The rotation curve of the Milky Way measured by Classical Cepheids from Gaia DR3, arXiv:2512.21780v1 (2025).
+
+\bibitem{GHW17} G.~B.~Gelmini, J.-H.~Huh, and S.~J.~Witte, Unified Halo-Independent Formalism From Convex Hulls for Direct Dark Matter Searches, arXiv:1707.07019v2 (2017).
+
+\bibitem{Jiao23} Y.~Jiao, F.~Hammer, H.~Wang, J.~Wang, P.~Amram, L.~Chemin, and Y.~Yang, Detection of the Keplerian decline in the Milky Way rotation curve, arXiv:2309.00048v4 (2023).
+
+\bibitem{LSL18} T.~Lacroix, M.~Stref, and J.~Lavalle, Anatomy of Eddington-like inversion methods in the context of dark matter searches, arXiv:1805.02403v2 (2018).
+
+\bibitem{SPARC16} F.~Lelli, S.~S.~McGaugh, and J.~M.~Schombert, SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves, arXiv:1606.09251v1 (2016).
+
+\bibitem{LMR10} M.~Lemou, F.~M\'ehats, and P.~Rapha\"el, A new variational approach to the stability of gravitational systems, arXiv:0904.2443v2 (2010).
+
+\bibitem{PA26} P.~Panthi and M.~S.~I.~Arham, A Reusable Hierarchical Framework for Joint Inference of Ultralight-Dark-Matter Mass and Core-Halo Scaling, arXiv:2605.11600v2 (2026).
+
+\bibitem{Poder23} S.~P\~oder, M.~Benito, J.~Pata, R.~Kipper, H.~Ramler, G.~H\"utsi, I.~Kolka, and G.~F.~Thomas, A Bayesian estimation of the Milky Way's circular velocity curve using Gaia DR3, arXiv:2309.02895v1 (2023).
+
+\bibitem{RSU16} L.~Randall, J.~Scholtz, and J.~Unwin, Cores in Dwarf Galaxies from Fermi Repulsion, arXiv:1611.04590v1 (2016).
+
+\bibitem{SA26} J.~S\'anchez~Almeida, A.~R.~Plastino, S.~Guerra~Arencibia, N.~Kallivayalil, and J.~T.~Warfield, Constraining the shape of dark matter haloes using only starlight II. Tests of the technique with objects of known gravitational potential, arXiv:2607.27001v1 (2026).
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+{\normalsize
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.36\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.13\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.18\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$r$, $G$, $f$, $F_*$, $F$, $\rho$, $\rho_0$, $M$, $\Phi$, $b(r)$, $B$, $g_h$ & Radius, gravitational constant, phase density, energy occupation, phase cap, mass density and central value, enclosed mass, potential, force multiplier and ceiling, and halo acceleration $GM/r^2$ & \cref{sec:models} & (\ref*{eq:vp}), \hyperref[nt:vpmodel]{p.~\pageref*{nt:vpmodel}} \\[6pt]
+$E_0$, $a$, $x$, $y$, $m$ & Filled central energy, core length scale, dimensionless radius $r/a$, normalized density power $(\rho/\rho_0)^{2/3}$, and dimensionless mass & \cref{sec:models} & (\ref*{eq:le32_scale}), \hyperref[eq:le32_scale]{p.~\pageref*{eq:le32_scale}} \\[6pt]
+$\theta$, $L$, $z$, $h$, $R$, $\Sigma_0$ & Index-$3/2$ Lane--Emden potential and mass, first zero, half-density radius $\theta(h)=2^{-2/3}$, halo half-density radius, and core surface product $\rho_0 R$ & \cref{sec:models} & (\ref*{eq:le32_ode}), \hyperref[nt:le32]{p.~\pageref*{nt:le32}} \\[6pt]
+$\psi$, $\mu$, $\lambda$, $a_w$, $u$, $U$, $S$, $\alpha$, $h_w$ & Pure Schr\"odinger--Poisson wave amplitude, particle mass, specific energy, wave scale, dimensionless amplitude, shifted potential, mass, central shooting parameter, and half-density radius & \cref{sec:models} & (\ref*{eq:sp})--(\ref*{eq:sp_ode}), \hyperref[nt:spmodel]{p.~\pageref*{nt:spmodel}} \\[6pt]
+$c(x)$, $H_{\mathrm{def}}$, $\eta$ & Mass-matched central parameter, slope deficit $y'+m/x^2$, and local velocity-ball filling defect fraction & \cref{sec:mainthms} & Thm.~\ref*{thm:mass_match}, \hyperref[nt:cx]{p.~\pageref*{nt:cx}} \\[6pt]
+$P$, $\sigma$, $\sigma_\infty$ & Isotropic kinetic pressure $\rho\sigma^2$, velocity dispersion, and prescribed outer dispersion & \cref{sec:mainthms} & Thm.~\ref*{thm:virial}, \hyperref[nt:pressure]{p.~\pageref*{nt:pressure}} \\[6pt]
+$p_{\mathrm{sp}}(x)$, $q$, $k$, $t_L$, $t_S$, $F_{\min}$, $l_i, u_i$, $q_{ij}$, $\mu_{\mathrm{lo}}, \mu_{\mathrm{hi}}$ & Pure-wave log-slope $-xu'/u$, radius ratio $r_2/r_1$, mass ratio $M_2/M_1$, inverted kinetic/wave dimensionless radii, sharp pairwise lower cap, deterministic mass-box endpoints, pair ratio $r_j/r_i$, and pairwise pure-wave mass bounds & \cref{sec:mainthms} & Thm.~\ref*{thm:wave_inv}, \hyperref[nt:tworad]{p.~\pageref*{nt:tworad}} \\[6pt]
+$R_*$, $H_{\mathrm{cut}}$, $N$, $d_{H_{\mathrm{cut}},N}$ & Outermost observed radius, energy truncation cutoff, dyadic grid resolution $2^j$, and finite-grid box distance & \cref{sec:mainthms} & Thm.~\ref*{thm:trunc_grid}, \hyperref[nt:grid]{p.~\pageref*{nt:grid}} \\[6pt]
+$J(x)$, $k_i(T)$, $m_{\mathrm{mix}}$, $\tilde a_i$, $\kappa$ & Positive-mixture enclosed-mass kernel, normalized kernel vector at cutoff $T$, infimum weight sum, shifted weights, and three-shell lower constant & \cref{sec:mainthms} & Thm.~\ref*{thm:mixture}, \hyperref[nt:Jmix]{p.~\pageref*{nt:Jmix}} \\[6pt]
+$E$, $R_e$, $m_*$, $M_F, E_F, a_F, \Phi_F$ & Essential upper occupied energy, vacuum boundary radius, total halo mass, and total-mass filled reference quantities at cap $F$ & \cref{sec:mainthms} & Thm.~\ref*{thm:edge_plat}, \hyperref[nt:platref]{p.~\pageref*{nt:platref}} \\[6pt]
+$d$, $A$, $A_0$, $U_A$, $d_\Phi$ & Outer-shell coordinate $R/s-1$, dimensionless cap parameter, filled-ball constant $\sqrt{L(z)z^3}$, inward shell comparison profile, and terminal potential adjoint multiplier & \cref{sec:mainthms} & Thm.~\ref*{thm:shell_switch}, \hyperref[nt:shell]{p.~\pageref*{nt:shell}} \\[6pt]
+$\vartheta$, $P$, $\zeta$, $B(t)$, $c_B$, $R_0$, $m_0$, $F_{\mathrm{edge}}(R)$, $H(t)$, $p$, $f_0$, $e(t)$, $W(R)$ & Index-$1/2$ Lane--Emden potential, mass, edge zero, normalized profile, constant $\zeta^{5/2}/\sqrt{P(\zeta)}$, pair edge infimum, limiting total mass, edge-constrained least cap, normalized mass $M(Rt)/m_*$, rescaled binding energy, normalized occupation, log slope $tB'/B$, and three-shell ratio & \cref{sec:mainthms} & Thm.~\ref*{thm:edge_limit}, \hyperref[nt:le12]{p.~\pageref*{nt:le12}} \\[6pt]
+$F_b$, $s$, $c_{\mathrm{bnd}}$, $L_{\mathrm{sq}}$, $\eta_{\mathrm{cap}}$ & Minimizing single-band cap, dimensionless binding width $R\Delta E/(Gm)$, band density constant, comparison parabola $(1-t^2)/2$, and relative cap excess $1-F_b/F$ & \cref{sec:mainthms} & Thm.~\ref*{thm:small_excess}, \hyperref[eq:suff_band]{p.~\pageref*{eq:suff_band}} \\[6pt]
+$X$, $M_b$, $\mu_{\mathrm{frac}}$, $R_c$, $R_f$ & Energy-band switch radius $\Phi(X)=hE$, minimizing band mass profile, prescribed inner mass fraction, contact ceiling, and filled-sphere ceiling & \cref{sec:mainthms} & Thm.~\ref*{thm:plateau_branch}, \hyperref[nt:switch]{p.~\pageref*{nt:switch}} \\[6pt]
+$t$, $k_0$, $D_{\mathrm{sc}}$, $p_h$, $H_h$, $C_h(t)$, $\chi_h$, $b_{\mathrm{fl}}$, $T_{b_{\mathrm{fl}}}$, $m_{\mathrm{bnd}}$, $J_{\mathrm{bnd}}$ & Normalized inner radius $a/R$, scaling constant $32\pi^2\sqrt{2}/3$, cap-radius factor, squared band parameter $A(h)^2$, band mass fraction, rescaled band mass, relative switch radius $X/R$, floor parameter, radial threshold, multi-upper total, and objective & \cref{sec:mainthms} & Thm.~\ref*{thm:free_total}, \hyperref[nt:Ch]{p.~\pageref*{nt:Ch}} \\[6pt]
+$D(w)$, $T_D$ & Potential-indexed density law and local filled velocity energy & \cref{sec:core_wave} & Def., \hyperref[nt:Dw]{p.~\pageref*{nt:Dw}} \\[6pt]
+$T_c$, $N_c$, $\delta_y$, $K_{\mathrm{div}}$ & Scaled reference potential and mass, matched density excess $y-T_c$, and divided-difference coefficient & \cref{sec:core_wave} & Def., \hyperref[nt:TcNc]{p.~\pageref*{nt:TcNc}} \\[6pt]
+$F_\epsilon$, $T_\epsilon$ & Gaussian-tail perturbed energy occupation and truncation threshold in outer dispersion decoupling & \cref{sec:core_wave} & Def., \hyperref[nt:Feps]{p.~\pageref*{nt:Feps}} \\[6pt]
+$Y_{\mathrm{sp}}$, $J_{\mathrm{sp}}$, $p_L$, $c_{\mathrm{w}}$ & Auxiliary wave amplitude $xu$, slope forcing $-2U-xU'$, Lane--Emden log slope $-x\theta'/\theta$, and inverse wave scale $a_w^{-1}$ & \cref{sec:core_wave} & Def., \hyperref[nt:spaux]{p.~\pageref*{nt:spaux}} \\[6pt]
+$W_*$, $Q_a$, $v_{\mathrm{ed}}$, $d_e$, $g_e$, $B_e$ & Outer potential $\Phi(R_*)$, tail pairing functional, edge potential deficit $E_*-\Phi$, and Abel mixture kernel quantities & \cref{sec:inverse_edge} & Def., \hyperref[nt:invaux]{p.~\pageref*{nt:invaux}} \\[6pt]
+$h_{\mathrm{adj}}$, $Q(e)$, $A_{\mathrm{ab}}$, $L_{\mathrm{ed}}$ & Adjoint potential weight $r^4 z/(GM)$, energy-response functional, Abel transform of $Q$, and edge potential scale $GM(R_e)/R_e$ & \cref{sec:inverse_edge} & Def., \hyperref[nt:hQ]{p.~\pageref*{nt:hQ}} \\[6pt]
+$\xi_{\mathrm{sh}}$, $w_{\mathrm{sh}}$, $v_{\mathrm{sh}}$ & Outer-shell coordinate $R/r-1$, rescaled potential deficit, and shell comparison excess $w_{\mathrm{sh}}-U_A$ & \cref{sec:shell_edge} & Def., \hyperref[nt:shaux]{p.~\pageref*{nt:shaux}} \\[6pt]
+$V_C$, $T_{\mathrm{op}}$, $p_{1/2}$, $h_{\mathrm{rat}}, g_{\mathrm{rat}}, q_{\mathrm{rat}}, j_{\mathrm{rat}}$, $J_{\mathrm{bd}}$, $\mathcal{P}_{\mathrm{av}}, \mathcal{T}_{\mathrm{av}}$, $\ell_{\mathrm{bd}}$, $\eta_{\mathrm{bd}}$ & Normalized potential integral, index-$1/2$ iteration operator, index-$1/2$ log slope, normalized profile ratios ($H/B$, $H'/B'$, $v/V$, $J_{\mathrm{bd}}/c_B$), rescaled density factor, mass/potential averaging operators, binding-layer integrand, and tail binding fraction & \cref{sec:shell_edge} & Def., \hyperref[nt:VC]{p.~\pageref*{nt:VC}} \\[6pt]
+$\delta_v$, $q_{\mathrm{sec}}$, $D_{\mathrm{bnd}}$, $Q_x$, $Q_{\mathrm{row}}$, $\lambda_0$, $h_{\mathrm{sp}}$ & Small-excess potential difference $v-U$, divided difference of band density $D_{\mathrm{bnd}}$, Green-type energy functionals, combined separating functional, limiting homogeneous slope $\lambda_{\mathrm{hom}}\to\lambda_0$, and split-band width ratio & \cref{sec:shell_edge} & Def., \hyperref[nt:Qrow]{p.~\pageref*{nt:Qrow}} \\[6pt]
+$\psi_{\mathrm{int}}$, $Q_r$, $Y_{\mathrm{vac}}$, $\alpha_{\mathrm{bnd}}$, $K_{\mathrm{bnd}}$ & Interior shifted potential $\Phi(d)-\Phi(r)$, truncated adjoint energy functional, normalized vacuum adjoint weight $z(r)/z(r_0)$, and width-$1$ variation ratios $u_{\mathrm{v}}(Z)/g_{\mathrm{v}}(Z)$ and $-r^2 u_{\mathrm{v}}'/S_{\mathrm{v}}$ & \cref{sec:plateau} & Def., \hyperref[nt:Yvac]{p.~\pageref*{nt:Yvac}} \\[6pt]
+$P_{\mathrm{bd}}$, $\delta_{\mathrm{r}}$, $N_{\max}, v_{\min}$, $J_k, K_k$, $P'_L, P'_U$ & Width-$1$ band source $v_+^{3/2}-(v-1)_+^{3/2}$, uniform cell step, monotone cell bounds, second-order radial integral weights, and range bounds on $P_{\mathrm{bd}}'$ (Cor.~\ref*{cor:jump}) & \cref{sec:plateau} & (\ref*{eq:arb_ode_step}), \hyperref[nt:JkKk]{p.~\pageref*{nt:JkKk}} \\[6pt]
+$w$, $C_{\mathrm{bar}}$, $R_{\mathrm{pair}}$, $R_{\mathrm{triple}}$ & Deterministic error-box width multiplier, baryonic squared-speed subtraction, maximum pair edge infimum, and three-radius edge lower bound & \cref{sec:obs_data} & Sec.~\ref*{sec:obs_data}, \hyperref[nt:obs]{p.~\pageref*{nt:obs}} \\[6pt]
+$w_i$, $Z_{\mathrm{box}}$, $Z(T)$ & Mixture LP weights $a_i u_n/u_i$, box ceiling, and kernel sum $\sum w_i k_i(T)$ & \cref{sec:obs_data} & \hyperref[nt:Zmix]{p.~\pageref*{nt:Zmix}} \\[6pt]
+$s_{\mathrm{mix}}$, $g(x)$ & Inverse cutoff ratio and decreasing positive-mixture kernel quotient & \cref{sec:obs_data} & \hyperref[nt:Zmix]{p.~\pageref*{nt:Zmix}} \\
+\end{longtable}
+}
+
+\end{document}

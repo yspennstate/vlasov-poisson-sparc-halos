@@ -1,0 +1,51 @@
+{
+  "sources": {
+    "G": "Põder et al. (2023), arXiv:2309.02895v1, Table 1 (p. 7), R0=8.277 kpc; red giant dispersions (Abstract): sigma_R=35+-18, sigma_phi=25+-13, sigma_z=19+-9 km/s",
+    "J": "Jiao et al. (2023), arXiv:2309.00048v4, Table 3 (p. 5), R0=8.34 kpc, total uncertainties including systematics",
+    "F": "Feng et al. (2025), arXiv:2512.21780v1, Table 1 (p. 5), 12 Classical Cepheid radial bins, 100-resample bootstrap errors"
+  },
+  "G_Poder2023_Table1": [
+    {"R_kpc": 5.5,  "Vc_kms": 221.3, "e_minus": 6.5, "e_plus": 5.7},
+    {"R_kpc": 6.5,  "Vc_kms": 231.0, "e_minus": 6.9, "e_plus": 6.0},
+    {"R_kpc": 7.5,  "Vc_kms": 234.6, "e_minus": 7.1, "e_plus": 6.1},
+    {"R_kpc": 8.5,  "Vc_kms": 232.7, "e_minus": 7.1, "e_plus": 6.1},
+    {"R_kpc": 9.5,  "Vc_kms": 229.8, "e_minus": 7.1, "e_plus": 6.1},
+    {"R_kpc": 10.5, "Vc_kms": 231.2, "e_minus": 7.0, "e_plus": 6.2},
+    {"R_kpc": 11.5, "Vc_kms": 230.6, "e_minus": 6.3, "e_plus": 6.1},
+    {"R_kpc": 13.0, "Vc_kms": 227.5, "e_minus": 6.5, "e_plus": 5.8}
+  ],
+  "J_Jiao2023_Table3": [
+    {"R_kpc": 9.5,  "Vc_kms": 221.75, "e_minus": 3.17,  "e_plus": 3.17},
+    {"R_kpc": 10.5, "Vc_kms": 223.32, "e_minus": 3.02,  "e_plus": 3.02},
+    {"R_kpc": 11.5, "Vc_kms": 220.72, "e_minus": 3.47,  "e_plus": 3.47},
+    {"R_kpc": 12.5, "Vc_kms": 222.92, "e_minus": 3.19,  "e_plus": 3.19},
+    {"R_kpc": 13.5, "Vc_kms": 224.16, "e_minus": 3.48,  "e_plus": 3.48},
+    {"R_kpc": 14.5, "Vc_kms": 221.60, "e_minus": 4.20,  "e_plus": 4.20},
+    {"R_kpc": 15.5, "Vc_kms": 218.79, "e_minus": 4.75,  "e_plus": 4.75},
+    {"R_kpc": 16.5, "Vc_kms": 216.38, "e_minus": 4.96,  "e_plus": 4.96},
+    {"R_kpc": 17.5, "Vc_kms": 213.48, "e_minus": 6.13,  "e_plus": 6.13},
+    {"R_kpc": 18.5, "Vc_kms": 209.17, "e_minus": 4.42,  "e_plus": 4.42},
+    {"R_kpc": 19.5, "Vc_kms": 206.25, "e_minus": 4.63,  "e_plus": 4.63},
+    {"R_kpc": 20.5, "Vc_kms": 202.54, "e_minus": 4.40,  "e_plus": 4.40},
+    {"R_kpc": 21.5, "Vc_kms": 197.56, "e_minus": 4.62,  "e_plus": 4.62},
+    {"R_kpc": 22.5, "Vc_kms": 197.00, "e_minus": 3.81,  "e_plus": 3.81},
+    {"R_kpc": 23.5, "Vc_kms": 191.62, "e_minus": 12.95, "e_plus": 12.95},
+    {"R_kpc": 24.5, "Vc_kms": 187.12, "e_minus": 8.06,  "e_plus": 8.06},
+    {"R_kpc": 25.5, "Vc_kms": 181.44, "e_minus": 19.58, "e_plus": 19.58},
+    {"R_kpc": 26.5, "Vc_kms": 175.68, "e_minus": 24.68, "e_plus": 24.68}
+  ],
+  "F_Feng2025_Table1": [
+    {"R_kpc": 6.58,  "Vc_kms": 242.92, "e_minus": 1.25, "e_plus": 1.25},
+    {"R_kpc": 7.49,  "Vc_kms": 239.31, "e_minus": 1.33, "e_plus": 1.33},
+    {"R_kpc": 8.48,  "Vc_kms": 236.54, "e_minus": 0.86, "e_plus": 0.86},
+    {"R_kpc": 9.50,  "Vc_kms": 232.36, "e_minus": 1.32, "e_plus": 1.32},
+    {"R_kpc": 10.52, "Vc_kms": 229.97, "e_minus": 1.13, "e_plus": 1.13},
+    {"R_kpc": 11.42, "Vc_kms": 233.57, "e_minus": 1.39, "e_plus": 1.39},
+    {"R_kpc": 12.50, "Vc_kms": 233.38, "e_minus": 1.30, "e_plus": 1.30},
+    {"R_kpc": 13.50, "Vc_kms": 237.05, "e_minus": 1.53, "e_plus": 1.53},
+    {"R_kpc": 14.46, "Vc_kms": 237.11, "e_minus": 1.31, "e_plus": 1.31},
+    {"R_kpc": 15.21, "Vc_kms": 237.00, "e_minus": 2.22, "e_plus": 2.22},
+    {"R_kpc": 15.88, "Vc_kms": 231.03, "e_minus": 1.95, "e_plus": 1.95},
+    {"R_kpc": 17.58, "Vc_kms": 224.03, "e_minus": 1.91, "e_plus": 1.91}
+  ]
+}
