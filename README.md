@@ -30,7 +30,7 @@ Using the official SPARC catalog (Lelli, McGaugh & Schombert 2016, 175 galaxies,
 ## Repository Layout
 
 - `tex/main.tex` — Complete self-contained LaTeX manuscript (with full linked Table of Notation at the end).
-- `tex/main.pdf` — Compiled manuscript PDF.
+- [`tex/main.pdf`](tex/main.pdf) — Compiled manuscript PDF.
 - `tex/figures/` — All 8 vector PDF figures generated directly by `code/verify_and_plot.py`:
   1. `fig1_reference_profiles.pdf` — Equilibrium density profiles and monotone mass matching $c(x)$.
   2. `fig2_two_radius_and_mixture.pdf` — Two-radius mass-ratio inversion and cap-free mixture floor.
